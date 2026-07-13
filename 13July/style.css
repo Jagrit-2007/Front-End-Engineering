@@ -1,0 +1,32 @@
+body{
+    background-color: rgb(187, 131, 18);
+    color: rgb(0, 0, 0);
+
+} 
+
+/*
+Selectors: id selector , class selector , para selector
+*/
+
+/* WE ACCESS CLASS BY "." */
+
+.header1{
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    text-align: center;
+    color: aliceblue;
+    font-size: 2em;
+}
+
+/* WE ACCESS ID BY "#" */
+
+#header2{
+    color:bisque;
+}
+
+.img-avatar{
+    height: 150px;
+}
+
+#para1{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
