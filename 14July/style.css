@@ -1,0 +1,66 @@
+body{
+    background-color: bisque;
+}
+
+.container1{
+    text-align: center;
+    color: rgb(250, 180, 180);
+    background-color: rgb(119, 1, 1);
+    margin-top: 0px;
+    padding: 0px;
+    border-radius: 10px;
+    border: 5px solid rgb(11, 7, 7);
+    height: 300px;
+}
+.container2{
+    border: 5px solid rgb(132, 3, 122);
+    border-radius: 10px;
+    height: 300px;
+    width: 300px;
+    float: left;
+    margin: 20px;
+    margin-right: 105px;
+    margin-left: 0px;
+    padding: 20px;
+    align-items: center;
+}
+.container3{
+    border: 5px solid rgb(244, 123, 1);
+    border-radius: 10px;
+    height: 300px;
+    width: 300px;
+    float: left;
+    margin: 20px;
+    padding: 20px;
+    align-items: center;
+}
+.container4{
+    border: 5px solid rgb(94, 160, 18);
+    border-radius: 10px;
+    height: 300px;
+    width: 300px;
+    float: right;
+    margin: 20px;
+    margin-right: 0px;
+    padding: 20px;
+    align-items: center;
+}
+
+#para1{
+    color: rgb(124, 239, 147);
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+#para2{
+    color: rgb(25, 241, 241);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+#img1{
+    height: 270px;
+    width: 270px;
+}
+#img2{
+    width: 140px;
+}
+#headline-bmw{
+    text-align: center;
+}
