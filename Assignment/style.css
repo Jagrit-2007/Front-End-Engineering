@@ -1,0 +1,43 @@
+body{
+    background-color: rgb(16, 0, 105);
+}
+
+.HEADER{
+    background-color: rgb(131, 174, 223);
+    padding: 10px;
+}
+
+.MAIN{
+    background-color: rgb(178, 202, 226);
+    padding: 10px;
+}
+
+.FOOTER{
+    background-color: rgb(131, 174, 223);
+    padding: 10px;
+}
+.h-div{
+    text-align: center;
+    color: black;
+}
+
+#head11{
+    text-align: center;
+    color: rgb(21, 0, 255);
+}
+#head41{
+    text-align: center;
+}
+
+#f-head4-1{
+    text-align: center;
+
+}
+#f-head4-2{
+    text-align: center;
+
+}
+.div3{
+    text-align: center;
+}
+
