@@ -1,0 +1,34 @@
+/*
+Flexbox : A layout system controlling content distribution along a horizontal row or vertical column.
+Media Query :  A CSS rule (@media) triggering specific styling blocks based on browser viewport size.
+*/
+body{
+    background-color: black;
+}
+.container{
+    color: white;
+    text-align: center;
+    border: 10px solid rgb(248, 142, 142);
+    border-radius: 10px;
+    padding: 50px;
+    margin: 20px;
+
+    display: flex;
+}
+.header1{
+    border: 10px solid rgb(152, 235, 178);
+    border-radius: 10px;
+    margin-right: 5px;
+    margin-bottom: 10px;
+}
+.header2{
+    border: 10px solid rgb(152, 178, 235);
+    border-radius: 10px;
+    margin-right: 5px;
+    margin-bottom: 10px;
+}.header3{
+    border: 10px solid rgb(231, 235, 152);
+    border-radius: 10px;
+    margin-right: 5px;
+    margin-bottom: 10px;
+}
