@@ -1,0 +1,35 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.container{
+    display: grid;
+    width: 100vw;
+    height: 100vh;
+    text-align: center;
+    grid-template-columns: 1fr 2fr 2fr; /*fr is fractional unit*/
+    grid-template-rows: 100px 590px;
+}
+
+.header{
+    background-color: blueviolet;
+    grid-column-start: 1;
+    grid-column-end: 4;
+}
+
+.menu{
+    background-color: aqua;
+    grid-column-start: 1;
+    grid-column-end:2;
+    grid-row-start: 2;
+    grid-row-end: 3;
+}
+
+.main{
+    background-color: bisque;
+    grid-column-start: 2;
+    grid-column-end: 4;
+    grid-row-start: 2;
+    grid-row-end: 3;
+}

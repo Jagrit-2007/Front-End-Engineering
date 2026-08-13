@@ -1,0 +1,41 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+/*GRID LINES : horizontal and vertical lines that appear on a computer screen, spreadsheet, or graph 
+to help users align and organize data or elements. GRID LINE STARTS FROM 1*/
+.container{
+    width: 100vw;
+    height: 100vh;
+
+    display: grid;
+
+    grid-template-columns: 1289px; /*ONE COLUMN ONLY*/
+    grid-template-rows: 200px 490px;
+}
+
+.header{
+    background-color: pink;
+
+    grid-row-start: 1;
+    grid-row-end: 2;
+
+    grid-row-start: 1;
+    grid-row-end: 2;
+
+    text-align: center;
+}
+
+.main{
+    background-color: bisque;
+
+    grid-column: 1;
+    grid-column-end: 2;
+
+    grid-row-start: 2;
+    grid-row-end: 3;
+
+    text-align: center;
+    
+}

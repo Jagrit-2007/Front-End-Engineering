@@ -1,0 +1,33 @@
+/*ALWAYS USE THE BELOW "*{margin:0; padding:0}" , it removes all the margin and padding, then change yourself for contents you need*/
+/*it makes left and top margin 0 , then adjust the right and bottom part by properties*/
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.container1{
+    width: 1200px;
+    margin: auto;
+    text-align: center;
+    padding: 20px;
+
+    display: grid;
+
+    grid-template-columns: 400px 400px 400px; /* WIDTH OF EACH COLUMN , these MUST sum to width we set earlier i.e 1200px*/
+    grid-template-rows: 200px 200px 200px ; /*HEIGHT PROPERTY OF EACH ROW */
+    grid-column-gap: 10px;
+    grid-row-gap: 10px;
+}
+
+.container2{
+    display: grid; /*"vw" and "vh" are units for responsive web designs, theese are relative to users screensize i.e 100% of it*/
+    width: 100vw; /*vw : viewport width*/ 
+    height: 100vh; /*vh : viewport height*/
+    text-align: center;
+    
+    grid-template-columns: 427px 427px 427px;
+    grid-template-rows: 227px 227px 227px;
+    
+    grid-column-gap: 5px;
+    grid-row-gap: 5px;
+}
