@@ -1,0 +1,30 @@
+.container-1{
+    /*LINEAR GRADIENT*/
+    background-image: linear-gradient(red, yellow);
+    background-repeat: no-repeat; /*defualt is 'repeat'*/
+    background-position: bottom;
+}
+.text{
+    border: 5px solid black;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    /* position:absolute; */ /*default value of position is 'static'*/
+    left: 340px;
+}
+
+#img1{
+    border: 5px solid black;
+    position: absolute;
+    margin-bottom: 50px;
+}
+#img2{
+    margin-top: 100px;
+    position: relative;
+    border: 5px solid black;
+}
+
+.container-3{
+    background-image: url("https://www.bmw-eminentcars.in/");
+}
+/*absolute position : parent to body tag and we can't move it*/
+/*fixed position : */
