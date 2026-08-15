@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FEEFLOW — Haute Couture & Curation</title>
+  
+  <!-- Typography: Cormorant Garamond (High-Contrast Display Serif) & Jost (Geometric Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       1. COLOR PALETTE & CSS VARIABLES (STRICT IMPLEMENTATION)
+       ========================================================================== */
+    :root {
+      --camel-coat: #C6B39A;       /* Primary page background */
+      --camel-darker: #BBA78E;     /* Slightly darker camel tint for visual rhythm */
+      --boho: #7B694E;             /* Secondary text, captions, borders, muted labels */
+      --rubine: #8D3A3C;           /* Accent color: links, hover underlines, buttons, CTAs */
+      --tamarind: #3B1319;         /* Header, footer, dark section fills */
+      --italian-roast: #280B0F;    /* Primary body text color */
+      
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Jost', sans-serif;
+      --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & GLOBAL STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--camel-coat);
+      color: var(--italian-roast);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: var(--font-display);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: var(--font-body);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .content-narrow {
+      max-width: 760px;
+    }
+
+    .section-padding {
+      padding: 6rem 0;
+    }
+
+    .bg-camel { background-color: var(--camel-coat); }
+    .bg-camel-darker { background-color: var(--camel-darker); }
+    .bg-tamarind { background-color: var(--tamarind); color: var(--camel-coat); }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       3. SPLASH / INTRO SCREEN (Netflix-style expansion)
+       ========================================================================== */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      background-color: var(--tamarind);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+
+    .splash-logo {
+      font-family: var(--font-display);
+      color: var(--camel-coat);
+      font-size: 4rem;
+      letter-spacing: 0.15em;
+      animation: splashExpand 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .splash-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes splashExpand {
+      0% {
+        transform: scale(0.85);
+        letter-spacing: 0.1em;
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.1);
+        letter-spacing: 0.35em;
+        opacity: 1;
+      }
+    }
+
+    /* ==========================================================================
+       4. HEADER & NAVIGATION
+       ========================================================================== */
+    #main-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      transition: var(--transition-smooth);
+      padding: 1.5rem 0;
+    }
+
+    #main-header.header-transparent {
+      background-color: transparent;
+      color: var(--camel-coat);
+    }
+
+    #main-header.header-solid {
+      background-color: var(--tamarind);
+      color: var(--camel-coat);
+      padding: 1rem 0;
+      box-shadow: 0 4px 20px rgba(40, 11, 15, 0.25);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      width: 35%;
+    }
+
+    .nav-right {
+      justify-content: flex-end;
+    }
+
+    .nav-brand {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      color: var(--camel-coat);
+      text-transform: uppercase;
+    }
+
+    .nav-link {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--rubine);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-btn-outline {
+      border: 1px solid var(--camel-coat);
+      padding: 0.4rem 1.2rem;
+      border-radius: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .nav-btn-outline:hover {
+      background-color: var(--rubine);
+      border-color: var(--rubine);
+      color: var(--camel-coat);
+    }
+
+    /* ==========================================================================
+       5. HOME SPLIT HERO
+       ========================================================================== */
+    .hero-split {
+      position: relative;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .hero-panel {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-panel:hover .hero-bg {
+      transform: scale(1.06);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(59, 19, 25, 0.35) 0%, rgba(59, 19, 25, 0.7) 100%);
+      transition: opacity 0.4s ease;
+    }
+
+    .hero-panel:hover .hero-overlay {
+      opacity: 0.85;
+    }
+
+    .hero-content {
+      position: absolute;
+      bottom: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: var(--camel-coat);
+      z-index: 2;
+      width: 80%;
+    }
+
+    .hero-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: var(--camel-coat);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .hero-heading {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      color: #FFFFFF;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--camel-coat);
+      border-bottom: 1px solid var(--camel-coat);
+      padding-bottom: 4px;
+      transition: var(--transition-smooth);
+    }
+
+    .hero-panel:hover .hero-cta {
+      color: #FFFFFF;
+      border-color: var(--rubine);
+    }
+
+    .hero-wordmark-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      pointer-events: none;
+      text-align: center;
+      width: 100%;
+    }
+
+    .hero-wordmark-overlay h1 {
+      font-size: clamp(3.5rem, 8vw, 9rem);
+      color: var(--camel-coat);
+      letter-spacing: 0.25em;
+      font-weight: 400;
+      text-shadow: 0 10px 30px rgba(40, 11, 15, 0.4);
+    }
+
+    /* ==========================================================================
+       6. CATEGORY & PAGE HERO BANNERS
+       ========================================================================== */
+    .category-hero {
+      position: relative;
+      height: 60vh;
+      min-height: 420px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-top: 0;
+    }
+
+    .category-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(59, 19, 25, 0.6) 0%, rgba(40, 11, 15, 0.8) 100%);
+    }
+
+    .category-hero-content {
+      position: relative;
+      z-index: 2;
+      color: var(--camel-coat);
+      padding: 0 2rem;
+    }
+
+    .category-hero-content h1 {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      color: #FFFFFF;
+      margin-bottom: 1rem;
+      letter-spacing: 0.15em;
+    }
+
+    .category-hero-content p {
+      font-size: 1.1rem;
+      color: var(--camel-coat);
+      max-width: 600px;
+      margin: 0 auto;
+      letter-spacing: 0.05em;
+    }
+
+    /* ==========================================================================
+       7. SECTION HEADERS & PRODUCT GRIDS
+       ========================================================================== */
+    .section-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--boho);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      color: var(--italian-roast);
+    }
+
+    .text-center { text-align: center; }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .product-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      background-color: transparent;
+      transition: var(--transition-smooth);
+    }
+
+    .product-image-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 133.33%; /* 3:4 Aspect Ratio */
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+      background-color: var(--boho);
+    }
+
+    .product-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.08);
+    }
+
+    .product-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .product-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--italian-roast);
+      transition: color 0.3s ease;
+    }
+
+    .product-card:hover .product-title {
+      color: var(--rubine);
+    }
+
+    .product-price {
+      font-size: 0.95rem;
+      color: var(--boho);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       8. EDITORIAL & TEAM SECTIONS
+       ========================================================================== */
+    .editorial-copy {
+      color: var(--italian-roast);
+    }
+
+    .editorial-copy h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--italian-roast);
+    }
+
+    .editorial-copy h3 {
+      font-size: 1.8rem;
+      margin: 2rem 0 1rem 0;
+    }
+
+    .editorial-copy p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .editorial-copy .lead-text {
+      font-size: 1.35rem;
+      font-family: var(--font-display);
+      line-height: 1.6;
+      color: var(--boho);
+    }
+
+    .editorial-divider {
+      border: 0;
+      height: 1px;
+      background-color: var(--boho);
+      opacity: 0.4;
+      margin: 3rem 0;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5rem;
+    }
+
+    .team-card {
+      text-align: center;
+    }
+
+    .team-avatar-wrap {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 1.5rem auto;
+      border: 2px solid var(--boho);
+      padding: 5px;
+    }
+
+    .team-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      filter: grayscale(20%);
+      transition: filter 0.4s ease;
+    }
+
+    .team-card:hover .team-avatar {
+      filter: grayscale(0%);
+    }
+
+    .team-name {
+      font-size: 1.4rem;
+      color: var(--italian-roast);
+      margin-bottom: 0.3rem;
+    }
+
+    .team-role {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--boho);
+    }
+
+    /* ==========================================================================
+       9. FORMS & AUTHENTICATION
+       ========================================================================== */
+    .custom-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--italian-roast);
+      font-weight: 500;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background-color: transparent;
+      border: 1px solid var(--boho);
+      color: var(--italian-roast);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      outline: none;
+      transition: var(--transition-smooth);
+    }
+
+    .form-input:focus {
+      border-color: var(--italian-roast);
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .textarea-input {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .error-msg {
+      font-size: 0.8rem;
+      color: var(--rubine);
+      font-weight: 500;
+      min-height: 1.2rem;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: var(--transition-smooth);
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--rubine);
+      color: var(--camel-coat);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--italian-roast);
+      color: var(--camel-coat);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .form-alert {
+      padding: 1rem;
+      border: 1px solid var(--boho);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .success-alert {
+      background-color: var(--tamarind);
+      color: var(--camel-coat);
+      border-color: var(--tamarind);
+    }
+
+    /* Auth Card & Tabs */
+    .auth-wrapper {
+      min-height: calc(100vh - 150px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 2rem 4rem 2rem;
+      background-color: var(--camel-coat);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 480px;
+      border: 1px solid var(--boho);
+      padding: 2.5rem;
+      background-color: var(--camel-coat);
+    }
+
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--boho);
+      margin-bottom: 2rem;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 0.8rem;
+      text-align: center;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--boho);
+      border-bottom: 2px solid transparent;
+      transition: var(--transition-smooth);
+    }
+
+    .auth-tab.active {
+      color: var(--italian-roast);
+      border-bottom-color: var(--rubine);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       10. FOOTER
+       ========================================================================== */
+    .main-footer {
+      background-color: var(--tamarind);
+      color: var(--camel-coat);
+      padding: 5rem 0 3rem 0;
+      border-top: 1px solid rgba(198, 179, 154, 0.1);
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2.5rem;
+    }
+
+    .footer-brand h2 {
+      font-size: 2.2rem;
+      letter-spacing: 0.3em;
+      color: var(--camel-coat);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      color: var(--camel-coat);
+      opacity: 0.8;
+      letter-spacing: 0.1em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--camel-coat);
+    }
+
+    .footer-links a:hover {
+      color: var(--camel-coat);
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--camel-coat);
+      opacity: 0.5;
+      letter-spacing: 0.05em;
+    }
+
+    /* ==========================================================================
+       11. RESPONSIVE MEDIA QUERIES
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-container { padding: 0 1.5rem; }
+      .nav-left, .nav-right { gap: 1rem; }
+      .nav-link { font-size: 0.75rem; }
+      
+      .hero-split { flex-direction: column; }
+      .hero-panel { width: 100%; height: 50vh; }
+      .hero-wordmark-overlay h1 { font-size: 3.5rem; }
+      
+      .product-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+      .footer-links { flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+     1. SPLASH / INTRO SCREEN
+     ========================================================================== -->
+  <div id="splash" class="splash-screen">
+    <h1 class="splash-logo">FEEFLOW</h1>
+  </div>
+
+  <!-- ==========================================================================
+     2. FIXED HEADER
+     ========================================================================== -->
+  <header id="main-header" class="header-transparent">
+    <nav class="nav-container">
+      <div class="nav-left">
+        <a href="#men" class="nav-link">Men</a>
+        <a href="#women" class="nav-link">Women</a>
+      </div>
+      
+      <a href="#home" class="nav-brand">FEEFLOW</a>
+      
+      <div class="nav-right">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#team" class="nav-link">Team</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#auth" class="nav-link nav-btn-outline">Account</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==========================================================================
+     3. MAIN SPA CONTENT VIEWS
+     ========================================================================== -->
+  <main id="app-container">
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="page-view">
+      <div class="hero-split">
+        <div class="hero-panel" onclick="navigateTo('men')">
+          <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="hero-label">Collection</span>
+            <h2 class="hero-heading">Men</h2>
+            <span class="hero-cta">Explore Collection</span>
+          </div>
+        </div>
+
+        <div class="hero-wordmark-overlay">
+          <h1>FEEFLOW</h1>
+        </div>
+
+        <div class="hero-panel" onclick="navigateTo('women')">
+          <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="hero-label">Collection</span>
+            <h2 class="hero-heading">Women</h2>
+            <span class="hero-cta">Explore Collection</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trending Section (Camel BG) -->
+      <section class="section-padding bg-camel">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="section-subtitle">Curated Selection</span>
+            <h2 class="section-title">Trending Now</h2>
+          </div>
+          <div class="product-grid" id="home-trending-grid"></div>
+        </div>
+      </section>
+
+      <!-- New Arrivals Section (Darker Camel BG for Rhythm) -->
+      <section class="section-padding bg-camel-darker">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="section-subtitle">Fresh From Atelier</span>
+            <h2 class="section-title">New Arrivals</h2>
+          </div>
+          <div class="product-grid" id="home-new-grid"></div>
+        </div>
+      </section>
+
+      <!-- Editor's Picks Section (Camel BG) -->
+      <section class="section-padding bg-camel">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="section-subtitle">Handpicked Excellence</span>
+            <h2 class="section-title">Editor's Picks</h2>
+          </div>
+          <div class="product-grid" id="home-editors-grid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- MEN CATEGORY VIEW -->
+    <section id="view-men" class="page-view hidden">
+      <div class="category-hero" style="background-image: url('https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1600&q=80');">
+        <div class="category-hero-overlay"></div>
+        <div class="category-hero-content">
+          <h1>Men’s Collection</h1>
+          <p>Architectural tailoring, understated luxury, and timeless silhouettes.</p>
+        </div>
+      </div>
+      
+      <section class="section-padding bg-camel">
+        <div class="container">
+          <h2 class="section-title text-center" style="margin-bottom: 2.5rem;">Trending</h2>
+          <div class="product-grid" id="men-trending-grid"></div>
+        </div>
+      </section>
+
+      <section class="section-padding bg-camel-darker">
+        <div class="container">
+          <h2 class="section-title text-center" style="margin-bottom: 2.5rem;">New Arrivals</h2>
+          <div class="product-grid" id="men-new-grid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- WOMEN CATEGORY VIEW -->
+    <section id="view-women" class="page-view hidden">
+      <div class="category-hero" style="background-image: url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1600&q=80');">
+        <div class="category-hero-overlay"></div>
+        <div class="category-hero-content">
+          <h1>Women’s Collection</h1>
+          <p>Fluid drapery, sculptural form, and modern elegance.</p>
+        </div>
+      </div>
+
+      <section class="section-padding bg-camel">
+        <div class="container">
+          <h2 class="section-title text-center" style="margin-bottom: 2.5rem;">Trending</h2>
+          <div class="product-grid" id="women-trending-grid"></div>
+        </div>
+      </section>
+
+      <section class="section-padding bg-camel-darker">
+        <div class="container">
+          <h2 class="section-title text-center" style="margin-bottom: 2.5rem;">New Arrivals</h2>
+          <div class="product-grid" id="women-new-grid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ABOUT US VIEW -->
+    <section id="view-about" class="page-view hidden">
+      <div class="category-hero" style="background-image: url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1600&q=80');">
+        <div class="category-hero-overlay"></div>
+        <div class="category-hero-content">
+          <h1>Our Ethos</h1>
+          <p>The Art of Conscious Luxury & Slow Curation</p>
+        </div>
+      </div>
+
+      <section class="section-padding bg-camel">
+        <div class="container content-narrow">
+          <article class="editorial-copy">
+            <h2>Redefining the Fashion Calendar</h2>
+            <p class="lead-text">
+              FeeFlow was founded on a singular premise: true luxury requires space to breathe. In an era dominated by hyper-consumption and seasonal churn, we curate timeless garments designed to endure.
+            </p>
+            <hr class="editorial-divider" />
+            <h3>Monastic Discipline in Craft</h3>
+            <p>
+              We partner exclusively with independent ateliers across Europe and Asia who preserve heritage craftsmanship. Every piece highlighted on FeeFlow represents hundreds of hours of painstaking pattern-making, natural dyeing, and hand-finishing.
+            </p>
+            <p>
+              We do not run fast-paced e-commerce checkouts. FeeFlow operates as a digital museum of contemporary wardrobe arts — encouraging deliberate appreciation over impulse acquisition.
+            </p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- OUR TEAM VIEW -->
+    <section id="view-team" class="page-view hidden">
+      <div class="category-hero" style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80');">
+        <div class="category-hero-overlay"></div>
+        <div class="category-hero-content">
+          <h1>Creative Direction</h1>
+          <p>The Minds Behind the Curation</p>
+        </div>
+      </div>
+
+      <section class="section-padding bg-camel">
+        <div class="container">
+          <div class="team-grid">
+            <div class="team-card">
+              <div class="team-avatar-wrap">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" alt="Elena Vance" class="team-avatar" />
+              </div>
+              <h3 class="team-name">Elena Vance</h3>
+              <p class="team-role">Founder & Editor-in-Chief</p>
+            </div>
+
+            <div class="team-card">
+              <div class="team-avatar-wrap">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Julian Thorne" class="team-avatar" />
+              </div>
+              <h3 class="team-name">Julian Thorne</h3>
+              <p class="team-role">Head of Menswear Curation</p>
+            </div>
+
+            <div class="team-card">
+              <div class="team-avatar-wrap">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80" alt="Aria Chen" class="team-avatar" />
+              </div>
+              <h3 class="team-name">Aria Chen</h3>
+              <p class="team-role">Lead Architectural Stylist</p>
+            </div>
+
+            <div class="team-card">
+              <div class="team-avatar-wrap">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80" alt="Marcus Sterling" class="team-avatar" />
+              </div>
+              <h3 class="team-name">Marcus Sterling</h3>
+              <p class="team-role">Director of Digital Experience</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- CONTACT US VIEW -->
+    <section id="view-contact" class="page-view hidden">
+      <div class="category-hero" style="background-image: url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&w=1600&q=80');">
+        <div class="category-hero-overlay"></div>
+        <div class="category-hero-content">
+          <h1>Private Concierge</h1>
+          <p>Direct Inquiries for Acquisition & Press</p>
+        </div>
+      </div>
+
+      <section class="section-padding bg-camel">
+        <div class="container content-narrow">
+          <form id="contact-form" class="custom-form" novalidate>
+            <div id="contact-success" class="form-alert success-alert hidden">
+              Thank you. Your inquiry has been routed to our concierge team.
+            </div>
+
+            <div class="form-group">
+              <label for="contact-name">Full Name</label>
+              <input type="text" id="contact-name" class="form-input" placeholder="e.g. Lorde Sterling" />
+              <span class="error-msg" id="err-contact-name"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email">Email Address</label>
+              <input type="email" id="contact-email" class="form-input" placeholder="e.g. sterling@feeflow.com" />
+              <span class="error-msg" id="err-contact-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Inquiry Details</label>
+              <textarea id="contact-message" class="form-input textarea-input" placeholder="Please state your fashion house inquiry or piece request..."></textarea>
+              <span class="error-msg" id="err-contact-message"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Submit Concierge Request</button>
+          </form>
+        </div>
+      </section>
+    </section>
+
+    <!-- AUTHENTICATION VIEW (SIGN UP / LOG IN) -->
+    <section id="view-auth" class="page-view hidden">
+      <div class="auth-wrapper">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button id="tab-login-btn" class="auth-tab active" onclick="switchAuthTab('login')">Log In</button>
+            <button id="tab-signup-btn" class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+          </div>
+
+          <!-- Log In Form -->
+          <form id="login-form" class="custom-form auth-form" novalidate>
+            <div id="login-success" class="form-alert success-alert hidden">
+              Welcome back. Accessing atelier profile...
+            </div>
+
+            <div class="form-group">
+              <label for="login-email">Email Address</label>
+              <input type="email" id="login-email" class="form-input" placeholder="name@domain.com" />
+              <span class="error-msg" id="err-login-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" class="form-input" placeholder="••••••••" />
+              <span class="error-msg" id="err-login-password"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Enter Atelier</button>
+          </form>
+
+          <!-- Sign Up Form -->
+          <form id="signup-form" class="custom-form auth-form hidden" novalidate>
+            <div id="signup-success" class="form-alert success-alert hidden">
+              Membership approved. Welcome to FeeFlow.
+            </div>
+
+            <div class="form-group">
+              <label for="signup-email">Email Address</label>
+              <input type="email" id="signup-email" class="form-input" placeholder="name@domain.com" />
+              <span class="error-msg" id="err-signup-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-password">Password</label>
+              <input type="password" id="signup-password" class="form-input" placeholder="At least 8 characters" />
+              <span class="error-msg" id="err-signup-password"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-confirm">Confirm Password</label>
+              <input type="password" id="signup-confirm" class="form-input" placeholder="Re-enter password" />
+              <span class="error-msg" id="err-signup-confirm"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Apply For Membership</button>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+     4. FOOTER
+     ========================================================================== -->
+  <footer class="main-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <h2>FEEFLOW</h2>
+        <p>Monastic Elegance & Editorial Fashion Curation</p>
+      </div>
+      <div class="footer-links">
+        <a href="#men">Men</a>
+        <a href="#women">Women</a>
+        <a href="#about">About</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026 FEEFLOW Haute Couture. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+     5. VANILLA JAVASCRIPT & DATA CONTROLLER
+     ========================================================================== -->
+  <script>
+    /* ==========================================================================
+       DATA STRUCTURE (PREPARED FOR PHASE 2 REACT MIGRATION)
+       Swap this array with a fetch() call in Phase 2
+       ========================================================================== */
+    const PRODUCTS_DATA = [
+      {
+        id: "m1",
+        name: "Architectural Trench Coat",
+        price: "$2,450",
+        category: "men",
+        isTrending: true,
+        isNew: false,
+        isEditors: true,
+        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "m2",
+        name: "Monastic Wool Trousers",
+        price: "$890",
+        category: "men",
+        isTrending: true,
+        isNew: true,
+        isEditors: false,
+        image: "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "m3",
+        name: "Structured Oversized Blazer",
+        price: "$1,850",
+        category: "men",
+        isTrending: false,
+        isNew: true,
+        isEditors: true,
+        image: "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "m4",
+        name: "Raw Silk Collared Shirt",
+        price: "$620",
+        category: "men",
+        isTrending: true,
+        isNew: false,
+        isEditors: false,
+        image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "w1",
+        name: "Sculptural Draped Gown",
+        price: "$3,800",
+        category: "women",
+        isTrending: true,
+        isNew: true,
+        isEditors: true,
+        image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "w2",
+        name: "Pleated Asymmetric Cape",
+        price: "$1,950",
+        category: "women",
+        isTrending: false,
+        isNew: true,
+        isEditors: true,
+        image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "w3",
+        name: "Double-Faced Cashmere Coat",
+        price: "$2,900",
+        category: "women",
+        isTrending: true,
+        isNew: false,
+        isEditors: false,
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "w4",
+        name: "Minimalist Silk Column Dress",
+        price: "$1,420",
+        category: "women",
+        isTrending: true,
+        isNew: true,
+        isEditors: false,
+        image: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    /* Regex for Validation */
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    /* ==========================================================================
+       DOM CONTENT LOADED INITIALIZER
+       ========================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      initSplash();
+      initRouter();
+      initHeaderScroll();
+      renderAllProductGrids();
+      initFormValidations();
+    });
+
+    /* ==========================================================================
+       SPLASH SCREEN LOGIC
+       ========================================================================== */
+    function initSplash() {
+      const splash = document.getElementById('splash');
+      setTimeout(() => {
+        splash.classList.add('fade-out');
+      }, 1500);
+    }
+
+    /* ==========================================================================
+       HASH ROUTER (SPA LOGIC & NO DEAD LINKS)
+       ========================================================================== */
+    function initRouter() {
+      window.addEventListener('hashchange', handleRoute);
+      handleRoute(); // Execute on initial load
+    }
+
+    function handleRoute() {
+      const hash = window.location.hash.replace('#', '') || 'home';
+      const validViews = ['home', 'men', 'women', 'about', 'team', 'contact', 'auth'];
+      const targetView = validViews.includes(hash) ? hash : 'home';
+
+      // Hide all page views
+      document.querySelectorAll('.page-view').forEach(view => {
+        view.classList.add('hidden');
+      });
+
+      // Show target view
+      const activeViewEl = document.getElementById(`view-${targetView}`);
+      if (activeViewEl) {
+        activeViewEl.classList.remove('hidden');
+      }
+
+      // Scroll to top
+      window.scrollTo(0, 0);
+
+      // Trigger header recalculation for view context
+      updateHeaderState();
+    }
+
+    function navigateTo(hash) {
+      window.location.hash = hash;
+    }
+
+    /* ==========================================================================
+       HEADER SCROLL & TRANSPARENCY CONTROLLER
+       ========================================================================== */
+    function initHeaderScroll() {
+      window.addEventListener('scroll', updateHeaderState);
+    }
+
+    function updateHeaderState() {
+      const header = document.getElementById('main-header');
+      const hash = window.location.hash.replace('#', '') || 'home';
+      const isHome = hash === 'home';
+
+      if (isHome && window.scrollY < 80) {
+        header.classList.remove('header-solid');
+        header.classList.add('header-transparent');
+      } else {
+        header.classList.remove('header-transparent');
+        header.classList.add('header-solid');
+      }
+    }
+
+    /* ==========================================================================
+       CARD GRID RENDERER
+       ========================================================================== */
+    function renderProductCard(product) {
+      return `
+        <div class="product-card" onclick="navigateTo('${product.category}')">
+          <div class="product-image-wrap">
+            <img class="product-image" src="${product.image}" alt="${product.name}" loading="lazy" />
+          </div>
+          <div class="product-meta">
+            <h3 class="product-title">${product.name}</h3>
+            <span class="product-price">${product.price}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGrid(containerId, items) {
+      const container = document.getElementById(containerId);
+      if (container) {
+        container.innerHTML = items.map(renderProductCard).join('');
+      }
+    }
+
+    function renderAllProductGrids() {
+      // Home Grids
+      renderGrid('home-trending-grid', PRODUCTS_DATA.filter(p => p.isTrending));
+      renderGrid('home-new-grid', PRODUCTS_DATA.filter(p => p.isNew));
+      renderGrid('home-editors-grid', PRODUCTS_DATA.filter(p => p.isEditors));
+
+      // Men Grids
+      renderGrid('men-trending-grid', PRODUCTS_DATA.filter(p => p.category === 'men' && p.isTrending));
+      renderGrid('men-new-grid', PRODUCTS_DATA.filter(p => p.category === 'men' && p.isNew));
+
+      // Women Grids
+      renderGrid('women-trending-grid', PRODUCTS_DATA.filter(p => p.category === 'women' && p.isTrending));
+      renderGrid('women-new-grid', PRODUCTS_DATA.filter(p => p.category === 'women' && p.isNew));
+    }
+
+    /* ==========================================================================
+       AUTH TAB SWITCHER
+       ========================================================================== */
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      const loginBtn = document.getElementById('tab-login-btn');
+      const signupBtn = document.getElementById('tab-signup-btn');
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+        loginBtn.classList.add('active');
+        signupBtn.classList.remove('active');
+      } else {
+        signupForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        signupBtn.classList.add('active');
+        loginBtn.classList.remove('active');
+      }
+    }
+
+    /* ==========================================================================
+       CLIENT-SIDE FORM VALIDATION
+       ========================================================================== */
+    function initFormValidations() {
+      // 1. Contact Form
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          let isValid = true;
+
+          const name = document.getElementById('contact-name').value.trim();
+          const email = document.getElementById('contact-email').value.trim();
+          const message = document.getElementById('contact-message').value.trim();
+
+          // Clear previous errors
+          clearError('err-contact-name');
+          clearError('err-contact-email');
+          clearError('err-contact-message');
+
+          if (!name) {
+            setError('err-contact-name', 'Please state your full name.');
+            isValid = false;
+          }
+
+          if (!email || !EMAIL_REGEX.test(email)) {
+            setError('err-contact-email', 'Valid email address required.');
+            isValid = false;
+          }
+
+          if (!message || message.length < 10) {
+            setError('err-contact-message', 'Inquiry must be at least 10 characters long.');
+            isValid = false;
+          }
+
+          if (isValid) {
+            document.getElementById('contact-success').classList.remove('hidden');
+            contactForm.reset();
+            setTimeout(() => {
+              document.getElementById('contact-success').classList.add('hidden');
+            }, 5000);
+          }
+        });
+      }
+
+      // 2. Log In Form
+      const loginForm = document.getElementById('login-form');
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          let isValid = true;
+
+          const email = document.getElementById('login-email').value.trim();
+          const password = document.getElementById('login-password').value.trim();
+
+          clearError('err-login-email');
+          clearError('err-login-password');
+
+          if (!email || !EMAIL_REGEX.test(email)) {
+            setError('err-login-email', 'Please provide a valid account email.');
+            isValid = false;
+          }
+
+          if (!password) {
+            setError('err-login-password', 'Password is required.');
+            isValid = false;
+          }
+
+          if (isValid) {
+            document.getElementById('login-success').classList.remove('hidden');
+            loginForm.reset();
+            setTimeout(() => {
+              document.getElementById('login-success').classList.add('hidden');
+            }, 5000);
+          }
+        });
+      }
+
+      // 3. Sign Up Form
+      const signupForm = document.getElementById('signup-form');
+      if (signupForm) {
+        signupForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          let isValid = true;
+
+          const email = document.getElementById('signup-email').value.trim();
+          const password = document.getElementById('signup-password').value.trim();
+          const confirm = document.getElementById('signup-confirm').value.trim();
+
+          clearError('err-signup-email');
+          clearError('err-signup-password');
+          clearError('err-signup-confirm');
+
+          if (!email || !EMAIL_REGEX.test(email)) {
+            setError('err-signup-email', 'Valid email required for membership.');
+            isValid = false;
+          }
+
+          if (!password || password.length < 8) {
+            setError('err-signup-password', 'Password must be at least 8 characters.');
+            isValid = false;
+          }
+
+          if (password !== confirm) {
+            setError('err-signup-confirm', 'Passwords do not match.');
+            isValid = false;
+          }
+
+          if (isValid) {
+            document.getElementById('signup-success').classList.remove('hidden');
+            signupForm.reset();
+            setTimeout(() => {
+              document.getElementById('signup-success').classList.add('hidden');
+            }, 5000);
+          }
+        });
+      }
+    }
+
+    function setError(id, message) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = message;
+    }
+
+    function clearError(id) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = '';
+    }
+  </script>
+</body>
+</html>

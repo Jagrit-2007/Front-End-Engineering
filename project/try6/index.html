@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FEEFLOW — Haute Couture Atelier</title>
+
+  <!-- Luxury Typography: Cinzel (Haute Couture Serif) & Montserrat (High-Tracking Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DIOR / BOTTEGA LUXURY COLOR SYSTEM & CONSTANTS
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #02080A;
+      --surface-petrol: #061417;
+      --surface-card: #0A1E22;
+      --border-hairline: rgba(197, 168, 128, 0.15);
+      --border-active: rgba(197, 168, 128, 0.6);
+      
+      --text-champagne: #E6DFD3;
+      --text-muted: #88989A;
+      --gold-accent: #C5A880;
+      --teal-jewel: #134B52;
+
+      --font-serif: 'Cinzel', Georgia, serif;
+      --font-sans: 'Montserrat', sans-serif;
+
+      --ease-cinema: cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-champagne);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Hairline Scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-obsidian);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--teal-jewel);
+    }
+
+    /* ==========================================================================
+       2. NETFLIX / DIOR CINEMATIC INTRO SCREEN
+       ========================================================================== */
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 10000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      pointer-events: none;
+      animation: dismissIntro 3.2s var(--ease-cinema) forwards;
+    }
+
+    .intro-emblem {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      letter-spacing: 0.35em;
+      color: var(--gold-accent);
+      text-transform: uppercase;
+      position: relative;
+      opacity: 0;
+      transform: scale(0.92);
+      animation: netflixEmblem 2.2s var(--ease-cinema) 0.3s forwards;
+    }
+
+    .intro-line {
+      width: 0px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+      margin-top: 20px;
+      animation: expandLine 1.8s var(--ease-cinema) 0.5s forwards;
+    }
+
+    @keyframes netflixEmblem {
+      0% {
+        opacity: 0;
+        transform: scale(0.85);
+        filter: blur(12px);
+      }
+      40% {
+        opacity: 1;
+        filter: blur(0px);
+      }
+      80% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.15);
+        filter: blur(8px);
+      }
+    }
+
+    @keyframes expandLine {
+      0% { width: 0px; opacity: 0; }
+      50% { opacity: 1; }
+      100% { width: 280px; opacity: 0; }
+    }
+
+    @keyframes dismissIntro {
+      0%, 80% { opacity: 1; visibility: visible; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    /* ==========================================================================
+       3. HAUTE COUTURE HEADER (HAIRLINE MINIMALIST)
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 30px 6vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      background: linear-gradient(180deg, rgba(2, 8, 10, 0.9) 0%, rgba(2, 8, 10, 0) 100%);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .brand-logo {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      color: var(--text-champagne);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-item-link {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--text-champagne);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: all 0.3s ease;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-item-link:hover, .nav-item-link.active {
+      opacity: 1;
+      color: var(--gold-accent);
+    }
+
+    .nav-item-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0%;
+      height: 1px;
+      background: var(--gold-accent);
+      transition: width 0.3s ease;
+    }
+
+    .nav-item-link:hover::after, .nav-item-link.active::after {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       4. HERO MONOLITH SECTION
+       ========================================================================== */
+    .hero-container {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 140px 6vw 80px 6vw;
+      background: linear-gradient(180deg, rgba(2, 8, 10, 0.3) 0%, var(--bg-obsidian) 100%), 
+                  url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      z-index: 2;
+    }
+
+    .hero-subhead {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4em;
+      color: var(--gold-accent);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 7vw, 7.5rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      margin-bottom: 32px;
+      color: var(--text-champagne);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-accent);
+      font-weight: 300;
+    }
+
+    .hero-footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .scroll-indicator {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .scroll-line {
+      width: 40px;
+      height: 1px;
+      background: var(--gold-accent);
+    }
+
+    /* ==========================================================================
+       5. WORKS / CATEGORY COLLECTION GALLERY
+       ========================================================================== */
+    .section-padding {
+      padding: 140px 6vw;
+    }
+
+    .section-header-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 64px;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 24px;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: var(--gold-accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title-serif {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-weight: 400;
+      color: var(--text-champagne);
+    }
+
+    /* Category Filter Tabs */
+    .category-tabs {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn-luxury {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      cursor: pointer;
+      padding: 8px 0;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .tab-btn-luxury.active, .tab-btn-luxury:hover {
+      color: var(--text-champagne);
+    }
+
+    .tab-btn-luxury.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--gold-accent);
+    }
+
+    /* Editorial Fashion Grid */
+    .fashion-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 36px;
+    }
+
+    .product-card {
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      display: block;
+    }
+
+    .product-card.span-7 { grid-column: span 7; }
+    .product-card.span-5 { grid-column: span 5; margin-top: 80px; }
+    .product-card.span-4 { grid-column: span 4; }
+    .product-card.span-8 { grid-column: span 8; margin-top: -40px; }
+
+    .card-img-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--surface-petrol);
+    }
+
+    .product-card.span-7 .card-img-container { aspect-ratio: 16/10; }
+    .product-card.span-8 .card-img-container { aspect-ratio: 16/9; }
+
+    .card-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(15%);
+      transition: transform 0.9s var(--ease-cinema), filter 0.9s ease;
+    }
+
+    .product-card:hover .card-img-container img {
+      transform: scale(1.05);
+      filter: grayscale(0%);
+    }
+
+    .card-info {
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .card-title-serif {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--text-champagne);
+    }
+
+    .card-cat-sub {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .card-price-text {
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      color: var(--gold-accent);
+    }
+
+    /* ==========================================================================
+       6. HOUSE MANIFESTO SECTION
+       ========================================================================== */
+    .manifesto-banner {
+      background: var(--surface-petrol);
+      border-y: 1px solid var(--border-hairline);
+      padding: 140px 6vw;
+      text-align: center;
+      position: relative;
+    }
+
+    .manifesto-container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .manifesto-quote-serif {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4.5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.25;
+      color: var(--text-champagne);
+      margin-bottom: 40px;
+    }
+
+    .manifesto-quote-serif span {
+      color: var(--gold-accent);
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       7. ARTISANS & CRAFTSMANSHIP GRID
+       ========================================================================== */
+    .artisan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+
+    .artisan-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-hairline);
+      padding: 32px;
+      text-align: center;
+      transition: border-color 0.4s ease;
+    }
+
+    .artisan-card:hover {
+      border-color: var(--border-active);
+    }
+
+    .artisan-portrait {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      margin: 0 auto 24px auto;
+      overflow: hidden;
+      border: 1px solid var(--gold-accent);
+    }
+
+    .artisan-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .artisan-name {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      color: var(--text-champagne);
+    }
+
+    .artisan-role {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--gold-accent);
+      margin-top: 6px;
+    }
+
+    /* ==========================================================================
+       8. PRIVATE INQUIRY & AUTH FORMS (HAIRLINE MINIMALIST)
+       ========================================================================== */
+    .form-panel-centered {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--surface-petrol);
+      border: 1px solid var(--border-hairline);
+      padding: 56px 48px;
+    }
+
+    .form-hairline-group {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .hairline-input, .hairline-textarea {
+      width: 100%;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 14px 0;
+      color: var(--text-champagne);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.4s ease;
+    }
+
+    .hairline-input:focus, .hairline-textarea:focus {
+      border-bottom-color: var(--gold-accent);
+    }
+
+    .hairline-label {
+      position: absolute;
+      top: 14px;
+      left: 0;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    .hairline-input:focus ~ .hairline-label,
+    .hairline-input:not(:placeholder-shown) ~ .hairline-label,
+    .hairline-textarea:focus ~ .hairline-label,
+    .hairline-textarea:not(:placeholder-shown) ~ .hairline-label {
+      transform: translateY(-24px);
+      font-size: 0.65rem;
+      color: var(--gold-accent);
+    }
+
+    .btn-couture {
+      width: 100%;
+      background: none;
+      border: 1px solid var(--gold-accent);
+      color: var(--gold-accent);
+      padding: 18px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+
+    .btn-couture:hover {
+      background: var(--gold-accent);
+      color: var(--bg-obsidian);
+    }
+
+    .err-msg-sub {
+      color: #D9534F;
+      font-size: 0.7rem;
+      margin-top: 6px;
+      display: none;
+      letter-spacing: 0.1em;
+    }
+
+    .form-success-banner {
+      background: rgba(195, 168, 128, 0.1);
+      border: 1px solid var(--gold-accent);
+      color: var(--text-champagne);
+      padding: 16px;
+      text-align: center;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 24px;
+      display: none;
+    }
+
+    /* Auth Tab Switcher */
+    .auth-tab-bar {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 16px;
+    }
+
+    .auth-tab-btn {
+      background: none;
+      border: none;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .auth-tab-btn.active {
+      color: var(--text-champagne);
+    }
+
+    /* ==========================================================================
+       9. FOOTER & GLOBAL FLAGSHIPS
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding: 100px 6vw 40px 6vw;
+      background: var(--bg-obsidian);
+    }
+
+    .footer-columns {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 80px;
+    }
+
+    .footer-brand-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      letter-spacing: 0.3em;
+      color: var(--text-champagne);
+      margin-bottom: 16px;
+    }
+
+    .footer-desc {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      max-width: 400px;
+      line-height: 1.8;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE QUERIES
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .fashion-grid { grid-template-columns: 1fr; }
+      .product-card.span-7, .product-card.span-5, .product-card.span-4, .product-card.span-8 {
+        grid-column: span 1;
+        margin-top: 0 !important;
+      }
+      .nav-menu { display: none; }
+      .footer-columns { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. NETFLIX / DIOR CINEMATIC INTRO -->
+  <div class="intro-screen">
+    <div class="intro-emblem">Feeflow</div>
+    <div class="intro-line"></div>
+  </div>
+
+  <!-- 2. HAUTE COUTURE NAVIGATION -->
+  <header class="site-header">
+    <a href="#home" class="brand-logo">Feeflow</a>
+    <ul class="nav-menu">
+      <li><a href="#home" class="nav-item-link active" data-route="home">Overview</a></li>
+      <li><a href="#works" class="nav-item-link" data-route="works">Collections</a></li>
+      <li><a href="#manifesto" class="nav-item-link" data-route="manifesto">Manifesto</a></li>
+      <li><a href="#artisans" class="nav-item-link" data-route="artisans">Artisans</a></li>
+      <li><a href="#inquire" class="nav-item-link" data-route="inquire">Private Inquiry</a></li>
+    </ul>
+    <a href="#portal" class="nav-item-link" data-route="portal" style="color: var(--gold-accent);">Client Portal</a>
+  </header>
+
+  <!-- 3. MAIN MOUNT POINT -->
+  <main id="app-mount"></main>
+
+  <!-- 4. GLOBAL BOUTIQUE FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-columns">
+      <div>
+        <div class="footer-brand-title">FEEFLOW</div>
+        <p class="footer-desc">Architectural haute couture crafted in silent ocean teal and petrol silk. Produced in limited quantities for international collectors.</p>
+      </div>
+      <div>
+        <span class="section-label">Flagships</span>
+        <ul style="list-style: none; font-size: 0.8rem; color: var(--text-muted); line-height: 2.2; letter-spacing: 0.1em;">
+          <li>PARIS — 30 Avenue Montaigne</li>
+          <li>TOKYO — Ginza Six, Chuo City</li>
+          <li>NEW YORK — 742 Madison Ave</li>
+          <li>MILAN — Via Montenapoleone</li>
+        </ul>
+      </div>
+      <div>
+        <span class="section-label">Atelier Care</span>
+        <ul style="list-style: none; font-size: 0.8rem; color: var(--text-muted); line-height: 2.2; letter-spacing: 0.1em;">
+          <li><a href="#inquire" style="color: inherit; text-decoration: none;">Bespoke Fittings</a></li>
+          <li><a href="#portal" style="color: inherit; text-decoration: none;">Client Services</a></li>
+          <li><a href="#manifesto" style="color: inherit; text-decoration: none;">House Ethics</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="text-align: center; font-size: 0.7rem; letter-spacing: 0.3em; color: var(--text-muted); padding-top: 32px; border-top: 1px solid var(--border-hairline);">
+      &copy; 2026 FEEFLOW ATELIER. ALL RIGHTS RESERVED.
+    </div>
+  </footer>
+
+  <!-- 5. JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    /* PRODUCTS DATA SOURCE */
+    const WORKS_DATA = [
+      { id: '1', title: 'N° 01 Petrol Trench', cat: 'tailoring', price: '€2,850', img: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=1200&q=80', span: 'span-7' },
+      { id: '2', title: 'N° 02 Silk Drape Gown', cat: 'couture', price: '€3,900', img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=80', span: 'span-5' },
+      { id: '3', title: 'N° 03 Ocean Pleated Trouser', cat: 'tailoring', price: '€920', img: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=80', span: 'span-4' },
+      { id: '4', title: 'N° 04 Velvet Evening Jacket', cat: 'couture', price: '€2,400', img: 'https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1200&q=80', span: 'span-8' },
+      { id: '5', title: 'N° 05 Artisanal Leather Boot', cat: 'leather', price: '€1,150', img: 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=1000&q=80', span: 'span-4' }
+    ];
+
+    const ARTISANS_DATA = [
+      { name: 'Aurelia Vance', role: 'Creative Director', img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80' },
+      { name: 'Julian Mercer', role: 'Master Tailor', img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80' },
+      { name: 'Elena Rostova', role: 'Textile Artisan', img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    const appMount = document.getElementById('app-mount');
+
+    window.addEventListener('DOMContentLoaded', router);
+    window.addEventListener('hashchange', router);
+
+    function router() {
+      const hash = window.location.hash.replace('#', '') || 'home';
+      
+      document.querySelectorAll('.nav-item-link').forEach(link => {
+        if(link.getAttribute('data-route') === hash) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      switch(hash) {
+        case 'home': renderHome(); break;
+        case 'works': renderWorksPage(); break;
+        case 'manifesto': renderManifestoPage(); break;
+        case 'artisans': renderArtisansPage(); break;
+        case 'inquire': renderInquirePage(); break;
+        case 'portal': renderPortalPage(); break;
+        default: renderHome();
+      }
+    }
+
+    /* RENDERERS */
+
+    function renderHome() {
+      appMount.innerHTML = `
+        <!-- Hero Section -->
+        <section class="hero-container">
+          <div class="hero-content">
+            <span class="hero-subhead">Winter Collection '26</span>
+            <h1 class="hero-title">Architectural tailoring born from <em>deep ocean teal.</em></h1>
+            <div class="hero-footer-bar">
+              <a href="#works" class="btn-couture" style="width: auto; padding: 16px 36px;">Explore Collection</a>
+              <div class="scroll-indicator">
+                <div class="scroll-line"></div>
+                Scroll to discover
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Gallery / Works Section -->
+        <section class="section-padding">
+          <div class="section-header-wrap">
+            <div>
+              <span class="section-label">Selected Works</span>
+              <h2 class="section-title-serif">The Atelier Gallery</h2>
+            </div>
+            <div class="category-tabs">
+              <button class="tab-btn-luxury active" onclick="filterGallery('all', this)">All Works</button>
+              <button class="tab-btn-luxury" onclick="filterGallery('tailoring', this)">Tailoring</button>
+              <button class="tab-btn-luxury" onclick="filterGallery('couture', this)">Couture</button>
+              <button class="tab-btn-luxury" onclick="filterGallery('leather', this)">Leather</button>
+            </div>
+          </div>
+
+          <div class="fashion-grid" id="home-gallery-grid">
+            ${renderGalleryItems(WORKS_DATA)}
+          </div>
+        </section>
+
+        <!-- Manifesto Banner -->
+        <section class="manifesto-banner">
+          <div class="manifesto-container">
+            <span class="section-label">The House Ethos</span>
+            <blockquote class="manifesto-quote-serif">
+              "We define luxury not through volume, but through <span>silence and restraint.</span> Every garment is a structural study."
+            </blockquote>
+            <a href="#manifesto" class="btn-couture" style="width: auto; display: inline-block; padding: 16px 40px;">Read Manifesto</a>
+          </div>
+        </section>
+
+        <!-- Artisans Section -->
+        <section class="section-padding">
+          <div class="section-header-wrap">
+            <div>
+              <span class="section-label">Mastery</span>
+              <h2 class="section-title-serif">The Craftsmen</h2>
+            </div>
+          </div>
+          <div class="artisan-grid">
+            ${renderArtisanCards()}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderGalleryItems(items) {
+      return items.map(item => `
+        <a href="#inquire" class="product-card ${item.span}">
+          <div class="card-img-container">
+            <img src="${item.img}" alt="${item.title}" loading="lazy"/>
+          </div>
+          <div class="card-info">
+            <div>
+              <div class="card-title-serif">${item.title}</div>
+              <div class="card-cat-sub">${item.cat} edition</div>
+            </div>
+            <div class="card-price-text">${item.price}</div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function renderArtisanCards() {
+      return ARTISANS_DATA.map(a => `
+        <div class="artisan-card">
+          <div class="artisan-portrait">
+            <img src="${a.img}" alt="${a.name}" />
+          </div>
+          <div class="artisan-name">${a.name}</div>
+          <div class="artisan-role">${a.role}</div>
+        </div>
+      `).join('');
+    }
+
+    function filterGallery(cat, btn) {
+      document.querySelectorAll('.tab-btn-luxury').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const grid = document.getElementById('home-gallery-grid');
+      
+      if(cat === 'all') {
+        grid.innerHTML = renderGalleryItems(WORKS_DATA);
+      } else {
+        grid.innerHTML = renderGalleryItems(WORKS_DATA.filter(w => w.cat === cat));
+      }
+    }
+
+    function renderWorksPage() {
+      appMount.innerHTML = `
+        <section class="section-padding" style="padding-top: 180px;">
+          <div class="section-header-wrap">
+            <div>
+              <span class="section-label">Archive</span>
+              <h2 class="section-title-serif">All Works & Silhouettes</h2>
+            </div>
+          </div>
+          <div class="fashion-grid">
+            ${renderGalleryItems(WORKS_DATA)}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderManifestoPage() {
+      appMount.innerHTML = `
+        <section class="manifesto-banner" style="padding-top: 220px; min-height: 80vh; display: flex; align-items: center;">
+          <div class="manifesto-container">
+            <span class="section-label">Our Philosophy</span>
+            <h1 class="manifesto-quote-serif" style="margin-bottom: 32px;">
+              "To wear Feeflow is to step into a <span>sculptural armor</span> engineered in deep petrol tones."
+            </h1>
+            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 2; max-width: 640px; margin: 0 auto;">
+              Established with a singular commitment: rejecting fast trends to construct timeless garments from high-density wool, raw silks, and hand-dyed petrol coatings.
+            </p>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderArtisansPage() {
+      appMount.innerHTML = `
+        <section class="section-padding" style="padding-top: 180px;">
+          <div class="section-header-wrap">
+            <div>
+              <span class="section-label">Craftsmanship</span>
+              <h2 class="section-title-serif">Atelier Artisans</h2>
+            </div>
+          </div>
+          <div class="artisan-grid">
+            ${renderArtisanCards()}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInquirePage() {
+      appMount.innerHTML = `
+        <section class="section-padding" style="padding-top: 180px;">
+          <div class="form-panel-centered">
+            <span class="section-label">Private Salon</span>
+            <h2 class="section-title-serif" style="margin-bottom: 40px;">Bespoke Inquiry</h2>
+
+            <div id="inquiry-alert" class="form-success-banner">
+              Your inquiry has been registered. An Atelier Concierge will contact you within 24 hours.
+            </div>
+
+            <form id="inquiry-form" novalidate>
+              <div class="form-hairline-group">
+                <input type="text" id="inq-name" class="hairline-input" placeholder=" " />
+                <label class="hairline-label">Full Name</label>
+                <div class="err-msg-sub" id="err-inq-name">Please provide your full name.</div>
+              </div>
+
+              <div class="form-hairline-group">
+                <input type="email" id="inq-email" class="hairline-input" placeholder=" " />
+                <label class="hairline-label">Email Address</label>
+                <div class="err-msg-sub" id="err-inq-email">Valid email address required.</div>
+              </div>
+
+              <div class="form-hairline-group">
+                <textarea id="inq-msg" class="hairline-textarea" rows="3" placeholder=" "></textarea>
+                <label class="hairline-label">Piece Request or Salon Fitting Details</label>
+                <div class="err-msg-sub" id="err-inq-msg">Please enter at least 10 characters.</div>
+              </div>
+
+              <button type="submit" class="btn-couture">Dispatch Inquiry</button>
+            </form>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+
+        const name = document.getElementById('inq-name').value.trim();
+        const email = document.getElementById('inq-email').value.trim();
+        const msg = document.getElementById('inq-msg').value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if(!name) { document.getElementById('err-inq-name').style.display = 'block'; valid = false; }
+        else { document.getElementById('err-inq-name').style.display = 'none'; }
+
+        if(!emailRegex.test(email)) { document.getElementById('err-inq-email').style.display = 'block'; valid = false; }
+        else { document.getElementById('err-inq-email').style.display = 'none'; }
+
+        if(msg.length < 10) { document.getElementById('err-inq-msg').style.display = 'block'; valid = false; }
+        else { document.getElementById('err-inq-msg').style.display = 'none'; }
+
+        if(valid) {
+          document.getElementById('inquiry-alert').style.display = 'block';
+          document.getElementById('inquiry-form').reset();
+        }
+      });
+    }
+
+    function renderPortalPage() {
+      appMount.innerHTML = `
+        <section class="section-padding" style="padding-top: 180px;">
+          <div class="form-panel-centered">
+            <div class="auth-tab-bar">
+              <button id="auth-tab-login" class="auth-tab-btn active" onclick="switchAuthTab('login')">Sign In</button>
+              <button id="auth-tab-reg" class="auth-tab-btn" onclick="switchAuthTab('reg')">Register</button>
+            </div>
+
+            <div id="portal-alert" class="form-success-banner"></div>
+
+            <form id="login-form" novalidate>
+              <div class="form-hairline-group">
+                <input type="email" id="log-email" class="hairline-input" placeholder=" " />
+                <label class="hairline-label">Client Email</label>
+                <div class="err-msg-sub" id="err-log-email">Valid client email required.</div>
+              </div>
+
+              <div class="form-hairline-group">
+                <input type="password" id="log-pass" class="hairline-input" placeholder=" " />
+                <label class="hairline-label">Password</label>
+                <div class="err-msg-sub" id="err-log-pass">Password is required.</div>
+              </div>
+
+              <button type="submit" class="btn-couture">Access Client Portal</button>
+            </form>
+
+            <form id="reg-form" style="display: none;" novalidate>
+              <div class="form-hairline-group">
+                <input type="email" id="reg-email" class="hairline-input" placeholder=" " />
+                <label class="hairline-label">Email Address</label>
+                <div class="err-msg-sub" id="err-reg-email">Valid email required.</div>
+              </div>
+
+              <div class="form-hairline-group">
+                <input type="password" id="reg-pass" class="hairline-input" placeholder=" " />
+                <label class="hairline-label">Create Password</label>
+                <div class="err-msg-sub" id="err-reg-pass">Must be at least 8 characters.</div>
+              </div>
+
+              <button type="submit" class="btn-couture">Request Membership</button>
+            </form>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('log-email').value.trim();
+        const pass = document.getElementById('log-pass').value;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        let v = true;
+
+        if(!emailRegex.test(email)) { document.getElementById('err-log-email').style.display = 'block'; v = false; }
+        else { document.getElementById('err-log-email').style.display = 'none'; }
+
+        if(!pass) { document.getElementById('err-log-pass').style.display = 'block'; v = false; }
+        else { document.getElementById('err-log-pass').style.display = 'none'; }
+
+        if(v) {
+          const alert = document.getElementById('portal-alert');
+          alert.innerText = "Authenticated. Redirecting to Private Collection...";
+          alert.style.display = 'block';
+        }
+      });
+
+      document.getElementById('reg-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('reg-email').value.trim();
+        const pass = document.getElementById('reg-pass').value;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        let v = true;
+
+        if(!emailRegex.test(email)) { document.getElementById('err-reg-email').style.display = 'block'; v = false; }
+        else { document.getElementById('err-reg-email').style.display = 'none'; }
+
+        if(pass.length < 8) { document.getElementById('err-reg-pass').style.display = 'block'; v = false; }
+        else { document.getElementById('err-reg-pass').style.display = 'none'; }
+
+        if(v) {
+          const alert = document.getElementById('portal-alert');
+          alert.innerText = "Membership application submitted. Welcome to Feeflow.";
+          alert.style.display = 'block';
+        }
+      });
+    }
+
+    function switchAuthTab(mode) {
+      const log = document.getElementById('login-form');
+      const reg = document.getElementById('reg-form');
+      const tLog = document.getElementById('auth-tab-login');
+      const tReg = document.getElementById('auth-tab-reg');
+      const alert = document.getElementById('portal-alert');
+      if(alert) alert.style.display = 'none';
+
+      if(mode === 'login') {
+        log.style.display = 'block';
+        reg.style.display = 'none';
+        tLog.classList.add('active');
+        tReg.classList.remove('active');
+      } else {
+        log.style.display = 'none';
+        reg.style.display = 'block';
+        tReg.classList.add('active');
+        tLog.classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>

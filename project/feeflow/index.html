@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FEEFLOW | Haute Couture & Modern Essentials</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <p>Complimentary Worldwide Shipping on Orders Over $250 — Express Delivery Available</p>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <a href="index.html" class="brand-logo">FEEFLOW</a>
+
+      <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#trending" class="nav-link">Trending</a></li>
+          <li><a href="#new-arrivals" class="nav-link">New Arrivals</a></li>
+          <li><a href="#editors-picks" class="nav-link">Editor's Picks</a></li>
+          <li><a href="#newsletter" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="Search">🔍</button>
+        <button class="icon-btn" aria-label="Cart">🛍️ <span class="badge">2</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="sub-heading">Autumn / Winter Collection</span>
+        <h1>Elegance in Motion</h1>
+        <p>Discover fluid silhouettes, artisanal leatherwork, and dynamic dynamic palettes curated for modern expression.</p>
+        <div class="hero-buttons">
+          <a href="#trending" class="btn btn-primary">Explore Collection</a>
+          <a href="#editors-picks" class="btn btn-secondary">View Lookbook</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Section -->
+    <section class="catalog-section" id="trending">
+      <div class="section-header">
+        <h2>Trending Now</h2>
+        <p>Curated pieces defining this season's global aesthetic.</p>
+      </div>
+      <div class="product-grid" id="trending-grid"></div>
+    </section>
+
+    <!-- New Arrivals Section -->
+    <section class="catalog-section" id="new-arrivals">
+      <div class="section-header">
+        <h2>New Arrivals</h2>
+        <p>Fresh additions hot off our atelier workbench.</p>
+      </div>
+      <div class="product-grid" id="new-grid"></div>
+    </section>
+
+    <!-- Editor's Picks Section -->
+    <section class="catalog-section" id="editors-picks">
+      <div class="section-header">
+        <h2>Editor's Picks</h2>
+        <p>Timeless staples handpicked by our creative directors.</p>
+      </div>
+      <div class="product-grid" id="editors-grid"></div>
+    </section>
+
+    <!-- Newsletter & Contact Section -->
+    <section class="newsletter-section" id="newsletter">
+      <div class="newsletter-card">
+        <h2>Join the Atelier List</h2>
+        <p>Subscribe to receive exclusive collection previews, bespoke styling guides, and private event invitations.</p>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-group">
+            <input type="text" name="name" placeholder="Your Full Name" required>
+            <span class="error" data-for="name"></span>
+          </div>
+          <div class="form-group">
+            <input type="email" name="email" placeholder="Your Email Address" required>
+            <span class="error" data-for="email"></span>
+          </div>
+          <div class="form-group">
+            <textarea name="message" rows="3" placeholder="Inquiry or message (min 20 characters)..."></textarea>
+            <span class="error" data-for="message"></span>
+          </div>
+          <button type="submit" class="btn btn-primary">Subscribe & Send</button>
+        </form>
+        <div class="success-message" id="contact-success"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <span class="brand-logo">FEEFLOW</span>
+        <p>Haute couture clothing & luxury footwear designed for seamless elegance and fluidity.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#trending">Trending</a></li>
+          <li><a href="#new-arrivals">New Arrivals</a></li>
+          <li><a href="#editors-picks">Editor's Picks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Client Care</h4>
+        <ul>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#">Size Atelier Guide</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> FEEFLOW Atelier. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>

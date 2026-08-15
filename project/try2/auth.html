@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FEEFLOW — Sign Up / Log In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-auth">
+
+  <header class="site-header solid">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">FEEFLOW</a>
+      <nav class="main-nav">
+        <a href="men.html">Men</a>
+        <a href="women.html">Women</a>
+        <a href="about.html">About Us</a>
+        <a href="team.html">Our Team</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="auth.html" class="auth-link">Sign Up / Log In</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero auth-hero">
+      <div class="hero-inner">
+        <h1 class="category-title">Sign Up / Log In</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container auth-container">
+        <div class="auth-toggle">
+          <button id="toggle-signup" class="toggle-btn active">Sign up</button>
+          <button id="toggle-login" class="toggle-btn">Log in</button>
+        </div>
+
+        <form id="signup-form" class="form auth-form">
+          <div class="form-row">
+            <label for="signup-email">Email</label>
+            <input id="signup-email" name="email" type="email" required />
+            <div class="error" data-for="signup-email"></div>
+          </div>
+
+          <div class="form-row">
+            <label for="signup-password">Password</label>
+            <input id="signup-password" name="password" type="password" required minlength="8" />
+            <div class="error" data-for="signup-password"></div>
+          </div>
+
+          <div class="form-row">
+            <label for="signup-confirm">Confirm password</label>
+            <input id="signup-confirm" name="confirm" type="password" required minlength="8" />
+            <div class="error" data-for="signup-confirm"></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Create account</button>
+            <div id="signup-success" class="form-success" aria-live="polite"></div>
+          </div>
+        </form>
+
+        <form id="login-form" class="form auth-form hidden">
+          <div class="form-row">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" required />
+            <div class="error" data-for="login-email"></div>
+          </div>
+
+          <div class="form-row">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" required />
+            <div class="error" data-for="login-password"></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Log in</button>
+            <div id="login-success" class="form-success" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">FEEFLOW</div>
+      <nav class="footer-nav">
+        <a href="about.html">About Us</a>
+        <a href="team.html">Our Team</a>
+        <a href="contact.html">Contact</a>
+        <a href="auth.html">Sign Up / Log In</a>
+      </nav>
+      <div class="copyright">© <span id="year-auth"></span> FeeFlow. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

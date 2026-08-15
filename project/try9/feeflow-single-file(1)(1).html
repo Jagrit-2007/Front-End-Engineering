@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FeeFlow — Considered Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ivory: #F7F4EE; --stone: #EDE8DD; --charcoal: #1C1B19;
+  --burgundy: #6B2737; --taupe: #B8A88F;
+  --font-display: 'Cormorant Garamond', serif; --font-body: 'Jost', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--ivory); color: var(--charcoal); font-family: var(--font-body); font-weight: 300; }
+a { color: inherit; text-decoration: none; cursor: pointer; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+#splash { position: fixed; inset: 0; background: var(--charcoal); display: flex; align-items: center; justify-content: center; z-index: 200; transition: opacity 0.7s ease; }
+#splash.hide { opacity: 0; pointer-events: none; }
+#splash h1 { font-family: var(--font-display); color: var(--ivory); font-size: 48px; font-weight: 600; opacity: 0; animation: logoIntro 1.6s cubic-bezier(.22,.8,.25,1) forwards; }
+@keyframes logoIntro {
+  0%   { transform: scale(0.6); opacity: 0; letter-spacing: 2px; }
+  55%  { transform: scale(1.12); opacity: 1; letter-spacing: 12px; }
+  75%  { transform: scale(1); letter-spacing: 9px; }
+  100% { transform: scale(1); opacity: 1; letter-spacing: 9px; }
+}
+
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 24px 48px; transition: background 0.3s ease, padding 0.3s ease; }
+header.scrolled, header.solid { background: rgba(247, 244, 238, 0.97); padding: 14px 48px; box-shadow: 0 1px 0 rgba(0,0,0,0.06); }
+header .logo { font-family: var(--font-display); font-size: 22px; letter-spacing: 3px; color: #fff; transition: color 0.3s ease; }
+header.scrolled .logo, header.solid .logo { color: var(--charcoal); }
+nav { display: flex; gap: 32px; align-items: center; }
+nav a { font-size: 13px; letter-spacing: 1px; color: #fff; transition: color 0.3s ease, opacity 0.2s ease; }
+header.scrolled nav a, header.solid nav a { color: var(--charcoal); }
+nav a:hover { opacity: 0.6; }
+nav a.active { border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+nav .signup-btn { border: 1px solid #fff; padding: 8px 18px; transition: all 0.3s ease; }
+header.scrolled nav .signup-btn, header.solid nav .signup-btn { border-color: var(--charcoal); }
+nav .signup-btn:hover { background: #fff; color: var(--charcoal); }
+header.scrolled nav .signup-btn:hover, header.solid nav .signup-btn:hover { background: var(--charcoal); color: var(--ivory); }
+
+.page-section { display: none; }
+.page-section.active { display: block; }
+
+.hero { position: relative; height: 100vh; display: flex; overflow: hidden; background: var(--charcoal); }
+.hero-panel { flex: 1; position: relative; overflow: hidden; display: block; }
+.hero-panel .bg { position: absolute; inset: 0; transition: transform 8s ease; }
+.hero-panel:hover .bg { transform: scale(1.06); }
+.hero-panel .overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.34); }
+.hero-label { position: absolute; bottom: 56px; z-index: 2; color: #fff; }
+.hero-panel.men .hero-label { left: 48px; }
+.hero-panel.women .hero-label { right: 48px; text-align: right; }
+.hero-label .cat { font-family: var(--font-display); font-size: 32px; letter-spacing: 2px; margin-bottom: 8px; }
+.hero-label .shop { font-size: 12px; letter-spacing: 1px; border-bottom: 1px solid rgba(255,255,255,0.6); padding-bottom: 3px; display: inline-block; }
+.hero-wordmark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 3; pointer-events: none; }
+.hero-wordmark h2 { font-family: var(--font-display); font-size: 72px; letter-spacing: 14px; color: #fff; font-weight: 500; text-shadow: 0 2px 24px rgba(0,0,0,0.25); }
+.scroll-hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 3; color: #fff; font-size: 11px; letter-spacing: 2px; opacity: 0.7; }
+
+.page-hero { position: relative; height: 55vh; overflow: hidden; background: var(--charcoal); margin-top: 0; }
+.page-hero .bg { position: absolute; inset: 0; }
+.page-hero .overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.38); }
+.page-hero .caption { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; }
+.page-hero .caption .eyebrow { font-size: 12px; letter-spacing: 3px; opacity: 0.8; margin-bottom: 10px; }
+.page-hero .caption h1 { font-family: var(--font-display); font-size: 54px; letter-spacing: 4px; font-weight: 500; }
+
+section.content { padding: 100px 48px; }
+section.content.alt { background: var(--stone); }
+section.content.top-pad { padding-top: 140px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 40px; }
+.section-head .eyebrow { font-size: 12px; letter-spacing: 2px; color: var(--taupe); text-transform: uppercase; margin-bottom: 6px; }
+.section-head h3 { font-family: var(--font-display); font-size: 34px; font-weight: 500; }
+.section-head .view-all { font-size: 13px; letter-spacing: 0.5px; color: var(--burgundy); border-bottom: 1px solid var(--burgundy); padding-bottom: 2px; }
+
+.card-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.card { display: flex; flex-direction: column; gap: 12px; }
+.card .thumb { aspect-ratio: 3 / 4; overflow: hidden; background: var(--stone); }
+.card .thumb img { transition: transform 0.5s ease; }
+.card:hover .thumb img { transform: scale(1.08); }
+.card .name { font-size: 14px; font-weight: 400; }
+.card .price { font-size: 13px; color: var(--taupe); }
+
+.prose { max-width: 620px; }
+.prose h3 { font-family: var(--font-display); font-size: 30px; font-weight: 500; margin-bottom: 18px; }
+.prose p { font-size: 15px; line-height: 1.8; color: #4a4844; margin-bottom: 16px; }
+
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.team-card { text-align: center; }
+.team-card .photo { aspect-ratio: 1; border-radius: 50%; overflow: hidden; margin: 0 auto 16px; width: 140px; }
+.team-card .name { font-family: var(--font-display); font-size: 20px; margin-bottom: 4px; }
+.team-card .role { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--taupe); }
+
+form.stack { display: flex; flex-direction: column; gap: 20px; max-width: 420px; }
+form.stack label { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--taupe); margin-bottom: 6px; display: block; }
+form.stack input, form.stack textarea { width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--taupe); font-family: var(--font-body); font-size: 15px; padding: 8px 0; color: var(--charcoal); }
+form.stack input:focus, form.stack textarea:focus { outline: none; border-bottom-color: var(--burgundy); }
+form.stack textarea { resize: vertical; min-height: 90px; }
+.error-text { color: #a33; font-size: 12px; margin-top: 4px; display: none; }
+.error-text.show { display: block; }
+.submit-btn { align-self: flex-start; background: var(--charcoal); color: var(--ivory); border: none; padding: 12px 28px; font-family: var(--font-body); font-size: 13px; letter-spacing: 1px; cursor: pointer; transition: opacity 0.2s ease; }
+.submit-btn:hover { opacity: 0.85; }
+.success-text { font-size: 13px; color: var(--burgundy); margin-top: 4px; display: none; }
+.success-text.show { display: block; }
+
+.auth-toggle { display: flex; gap: 24px; margin-bottom: 32px; border-bottom: 1px solid var(--stone); }
+.auth-toggle button { background: none; border: none; font-family: var(--font-body); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 0 0 12px; cursor: pointer; color: var(--taupe); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.auth-toggle button.active { color: var(--charcoal); border-bottom-color: var(--burgundy); }
+.auth-form { display: none; }
+.auth-form.active { display: flex; }
+
+footer { background: var(--charcoal); color: var(--ivory); padding: 72px 48px 32px; }
+.footer-top { display: flex; justify-content: space-between; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.footer-brand h4 { font-family: var(--font-display); font-size: 26px; letter-spacing: 3px; margin-bottom: 12px; }
+.footer-brand p { font-size: 13px; color: var(--taupe); max-width: 260px; line-height: 1.7; }
+.footer-cols { display: flex; gap: 80px; }
+.footer-col h5 { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--taupe); margin-bottom: 16px; }
+.footer-col a { display: block; font-size: 13px; margin-bottom: 10px; opacity: 0.85; }
+.footer-col a:hover { opacity: 1; text-decoration: underline; }
+.newsletter { display: flex; gap: 0; margin-top: 8px; }
+.newsletter input { background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.3); color: #fff; font-family: var(--font-body); font-size: 13px; padding: 8px 0; width: 180px; }
+.newsletter input::placeholder { color: rgba(255,255,255,0.4); }
+.newsletter button { background: none; border: none; border-bottom: 1px solid #fff; color: #fff; font-family: var(--font-body); font-size: 12px; letter-spacing: 1px; padding: 8px 0 8px 12px; cursor: pointer; }
+.footer-bottom { display: flex; justify-content: space-between; padding-top: 24px; font-size: 12px; color: var(--taupe); }
+.footer-social { display: flex; gap: 18px; }
+
+@media (max-width: 800px) {
+  header { padding: 18px 20px; }
+  nav { gap: 16px; }
+  nav a:not(.signup-btn) { display: none; }
+  .hero-wordmark h2 { font-size: 40px; letter-spacing: 6px; }
+  .hero-label .cat { font-size: 22px; }
+  .page-hero .caption h1 { font-size: 34px; }
+  section.content { padding: 60px 20px; }
+  section.content.top-pad { padding-top: 100px; }
+  .card-row { grid-template-columns: repeat(2, 1fr); }
+  .team-grid { grid-template-columns: 1fr; }
+  .footer-top { flex-direction: column; gap: 32px; }
+  .footer-cols { gap: 32px; flex-wrap: wrap; }
+  .footer-bottom { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div id="splash"><h1>FEEFLOW</h1></div>
+
+<header id="site-header">
+  <a onclick="navigate('home')" class="logo">FEEFLOW</a>
+  <nav>
+    <a onclick="navigate('men')" data-nav="men">Men</a>
+    <a onclick="navigate('women')" data-nav="women">Women</a>
+    <a onclick="navigate('about')" data-nav="about">About</a>
+    <a onclick="navigate('signup')" data-nav="signup" class="signup-btn">Sign up</a>
+  </nav>
+</header>
+
+<!-- ============ HOME ============ -->
+<div class="page-section active" id="section-home">
+  <section class="hero">
+    <a class="hero-panel men" onclick="navigate('men')">
+      <div class="bg"><img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=900&q=80" alt="Men's tailoring"></div>
+      <div class="overlay"></div>
+      <div class="hero-label"><div class="cat">Men</div><div class="shop">Shop now</div></div>
+    </a>
+    <a class="hero-panel women" onclick="navigate('women')">
+      <div class="bg"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=80" alt="Women's fashion"></div>
+      <div class="overlay"></div>
+      <div class="hero-label"><div class="cat">Women</div><div class="shop">Shop now</div></div>
+    </a>
+    <div class="hero-wordmark"><h2>FEEFLOW</h2></div>
+    <div class="scroll-hint">SCROLL</div>
+  </section>
+
+  <section class="content">
+    <div class="section-head"><div><div class="eyebrow">Right now</div><h3>Trending</h3></div><a onclick="navigate('women')" class="view-all">View all</a></div>
+    <div class="card-row">
+      <a class="card" onclick="navigate('women')"><div class="thumb"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=80" alt="Wool coat"></div><div class="name">Tailored wool coat</div><div class="price">$420</div></a>
+      <a class="card" onclick="navigate('women')"><div class="thumb"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&q=80" alt="Silk dress"></div><div class="name">Silk column dress</div><div class="price">$310</div></a>
+      <a class="card" onclick="navigate('men')"><div class="thumb"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&q=80" alt="Leather boot"></div><div class="name">Leather ankle boot</div><div class="price">$275</div></a>
+      <a class="card" onclick="navigate('women')"><div class="thumb"><img src="https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?w=500&q=80" alt="Cashmere scarf"></div><div class="name">Cashmere scarf</div><div class="price">$140</div></a>
+    </div>
+  </section>
+
+  <section class="content alt">
+    <div class="section-head"><div><div class="eyebrow">Fresh in</div><h3>New arrivals</h3></div><a onclick="navigate('men')" class="view-all">View all</a></div>
+    <div class="card-row">
+      <a class="card" onclick="navigate('men')"><div class="thumb"><img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&q=80" alt="Structured blazer"></div><div class="name">Structured blazer</div><div class="price">$385</div></a>
+      <a class="card" onclick="navigate('women')"><div class="thumb"><img src="https://images.unsplash.com/photo-1583496661160-fb5886a13d77?w=500&q=80" alt="Pleated skirt"></div><div class="name">Pleated midi skirt</div><div class="price">$220</div></a>
+      <a class="card" onclick="navigate('men')"><div class="thumb"><img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=500&q=80" alt="Merino sweater"></div><div class="name">Merino sweater</div><div class="price">$165</div></a>
+      <a class="card" onclick="navigate('men')"><div class="thumb"><img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?w=500&q=80" alt="Suede loafer"></div><div class="name">Suede loafer</div><div class="price">$260</div></a>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="section-head"><div><div class="eyebrow">Handpicked</div><h3>Editor's picks</h3></div><a onclick="navigate('about')" class="view-all">Our story</a></div>
+    <div class="card-row">
+      <a class="card" onclick="navigate('women')"><div class="thumb"><img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=500&q=80" alt="Trench coat"></div><div class="name">Trench coat</div><div class="price">$460</div></a>
+      <a class="card" onclick="navigate('men')"><div class="thumb"><img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500&q=80" alt="Linen shirt"></div><div class="name">Linen shirt</div><div class="price">$95</div></a>
+      <a class="card" onclick="navigate('women')"><div class="thumb"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&q=80" alt="Wide leg trouser"></div><div class="name">Wide-leg trouser</div><div class="price">$180</div></a>
+      <a class="card" onclick="navigate('women')"><div class="thumb"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=500&q=80" alt="Gold necklace"></div><div class="name">Gold-tone necklace</div><div class="price">$120</div></a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ MEN ============ -->
+<div class="page-section" id="section-men">
+  <section class="page-hero">
+    <div class="bg"><img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=1400&q=80" alt="Men's collection"></div>
+    <div class="overlay"></div>
+    <div class="caption"><div class="eyebrow">Autumn / Winter</div><h1>Men</h1></div>
+  </section>
+  <section class="content top-pad">
+    <div class="section-head"><div><div class="eyebrow">Right now</div><h3>Trending</h3></div></div>
+    <div class="card-row">
+      <a class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&q=80" alt="Structured blazer"></div><div class="name">Structured blazer</div><div class="price">$385</div></a>
+      <a class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500&q=80" alt="Linen shirt"></div><div class="name">Linen shirt</div><div class="price">$95</div></a>
+      <a class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&q=80" alt="Leather boot"></div><div class="name">Leather ankle boot</div><div class="price">$275</div></a>
+      <a class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?w=500&q=80" alt="Suede loafer"></div><div class="name">Suede loafer</div><div class="price">$260</div></a>
+    </div>
+  </section>
+  <section class="content alt">
+    <div class="section-head"><div><div class="eyebrow">Fresh in</div><h3>New arrivals</h3></div></div>
+    <div class="card-row">
+      <a class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=500&q=80" alt="Merino sweater"></div><div class="name">Merino sweater</div><div class="price">$165</div></a>
+      <a class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500&q=80" alt="Denim jacket"></div><div class="name">Denim jacket</div><div class="price">$150</div></a>
+      <a class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=80" alt="Wool trousers"></div><div class="name">Wool trousers</div><div class="price">$210</div></a>
+      <a class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?w=500&q=80" alt="Watch"></div><div class="name">Leather-strap watch</div><div class="price">$340</div></a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ WOMEN ============ -->
+<div class="page-section" id="section-women">
+  <section class="page-hero">
+    <div class="bg"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1400&q=80" alt="Women's collection"></div>
+    <div class="overlay"></div>
+    <div class="caption"><div class="eyebrow">Autumn / Winter</div><h1>Women</h1></div>
+  </section>
+  <section class="content top-pad">
+    <div class="section-head"><div><div class="eyebrow">Right now</div><h3>Trending</h3></div></div>
+    <div class="card-row">
+      <a class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=80" alt="Wool coat"></div><div class="name">Tailored wool coat</div><div class="price">$420</div></a>
+      <a class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&q=80" alt="Silk dress"></div><div class="name">Silk column dress</div><div class="price">$310</div></a>
+      <a class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1583496661160-fb5886a13d77?w=500&q=80" alt="Pleated skirt"></div><div class="name">Pleated midi skirt</div><div class="price">$220</div></a>
+      <a class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=500&q=80" alt="Gold necklace"></div><div class="name">Gold-tone necklace</div><div class="price">$120</div></a>
+    </div>
+  </section>
+  <section class="content alt">
+    <div class="section-head"><div><div class="eyebrow">Fresh in</div><h3>New arrivals</h3></div></div>
+    <div class="card-row">
+      <a class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=500&q=80" alt="Trench coat"></div><div class="name">Trench coat</div><div class="price">$460</div></a>
+      <a class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&q=80" alt="Wide leg trouser"></div><div class="name">Wide-leg trouser</div><div class="price">$180</div></a>
+      <a class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?w=500&q=80" alt="Cashmere scarf"></div><div class="name">Cashmere scarf</div><div class="price">$140</div></a>
+      <a class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=500&q=80" alt="Sunglasses"></div><div class="name">Statement sunglasses</div><div class="price">$95</div></a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div class="page-section" id="section-about">
+  <section class="page-hero">
+    <div class="bg"><img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1400&q=80" alt="Atelier"></div>
+    <div class="overlay"></div>
+    <div class="caption"><div class="eyebrow">Our story</div><h1>About FeeFlow</h1></div>
+  </section>
+  <section class="content">
+    <div class="prose">
+      <h3>Considered, not chased</h3>
+      <p>FeeFlow started as a simple idea: fashion doesn't need to move faster than the people wearing it. We curate a small, deliberate edit each season instead of chasing every trend — pieces built to be worn for years, not weeks.</p>
+      <p>Every item on FeeFlow is chosen by our editors, not an algorithm. We look for craftsmanship, honest materials, and designs that hold their shape long after the season ends.</p>
+      <h3>What we stand for</h3>
+      <p>Slow curation over fast turnover. Fewer, better pieces. Transparency about where things are made and what they're made of.</p>
+      <a onclick="navigate('team')" class="view-all" style="display:inline-block; margin-top:8px;">Meet the team →</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ TEAM ============ -->
+<div class="page-section" id="section-team">
+  <section class="page-hero" style="height:40vh;">
+    <div class="bg" style="background:var(--stone);"></div>
+    <div class="caption" style="color:var(--charcoal);"><div class="eyebrow" style="opacity:0.6;">The people behind it</div><h1>Our team</h1></div>
+  </section>
+  <section class="content">
+    <div class="team-grid">
+      <div class="team-card"><div class="photo"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=300&q=80" alt="Team member"></div><div class="name">Member one</div><div class="role">Frontend & UI</div></div>
+      <div class="team-card"><div class="photo"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80" alt="Team member"></div><div class="name">Member two</div><div class="role">Layout & structure</div></div>
+      <div class="team-card"><div class="photo"><img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=300&q=80" alt="Team member"></div><div class="name">Member three</div><div class="role">Interactivity & JS</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ CONTACT ============ -->
+<div class="page-section" id="section-contact">
+  <section class="content top-pad">
+    <div class="section-head"><div><div class="eyebrow">Get in touch</div><h3>Contact us</h3></div></div>
+    <form class="stack" onsubmit="return handleContact(event)">
+      <div><label for="contact-name">Name</label><input type="text" id="contact-name"><div class="error-text" id="contact-name-error"></div></div>
+      <div><label for="contact-email">Email</label><input type="email" id="contact-email"><div class="error-text" id="contact-email-error"></div></div>
+      <div><label for="contact-message">Message</label><textarea id="contact-message"></textarea><div class="error-text" id="contact-message-error"></div></div>
+      <button type="submit" class="submit-btn">Send message</button>
+      <div class="success-text" id="contact-success">Thanks — we'll get back to you shortly.</div>
+    </form>
+  </section>
+</div>
+
+<!-- ============ SIGN UP / LOG IN ============ -->
+<div class="page-section" id="section-signup">
+  <section class="content top-pad">
+    <div class="section-head"><div><div class="eyebrow">Welcome</div><h3>Your account</h3></div></div>
+    <div class="auth-toggle">
+      <button id="tab-signup" class="active" onclick="showAuth('signup')">Sign up</button>
+      <button id="tab-login" onclick="showAuth('login')">Log in</button>
+    </div>
+    <form class="stack auth-form active" id="form-signup" onsubmit="return handleSignup(event)">
+      <div><label for="signup-email">Email</label><input type="email" id="signup-email"><div class="error-text" id="signup-email-error"></div></div>
+      <div><label for="signup-password">Password</label><input type="password" id="signup-password"><div class="error-text" id="signup-password-error"></div></div>
+      <div><label for="signup-confirm">Confirm password</label><input type="password" id="signup-confirm"><div class="error-text" id="signup-confirm-error"></div></div>
+      <button type="submit" class="submit-btn">Create account</button>
+      <div class="success-text" id="signup-success">Account created. Welcome to FeeFlow.</div>
+    </form>
+    <form class="stack auth-form" id="form-login" onsubmit="return handleLogin(event)">
+      <div><label for="login-email">Email</label><input type="email" id="login-email"><div class="error-text" id="login-email-error"></div></div>
+      <div><label for="login-password">Password</label><input type="password" id="login-password"><div class="error-text" id="login-password-error"></div></div>
+      <button type="submit" class="submit-btn">Log in</button>
+      <div class="success-text" id="login-success">Logged in successfully.</div>
+    </form>
+  </section>
+</div>
+
+<!-- ============ FOOTER (shared) ============ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h4>FEEFLOW</h4>
+      <p>A curated edit of the season's most considered pieces, for those who dress with intention.</p>
+      <div class="newsletter">
+        <input type="email" placeholder="Your email" id="newsletter-email">
+        <button onclick="handleNewsletter()">Subscribe</button>
+      </div>
+      <p id="newsletter-msg" style="margin-top:8px; font-size:12px; color:#B8A88F;"></p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col"><h5>Shop</h5><a onclick="navigate('men')">Men</a><a onclick="navigate('women')">Women</a></div>
+      <div class="footer-col"><h5>Company</h5><a onclick="navigate('about')">About us</a><a onclick="navigate('team')">Our team</a><a onclick="navigate('contact')">Contact us</a></div>
+      <div class="footer-col"><h5>Account</h5><a onclick="navigate('signup')">Sign up</a><a onclick="navigate('signup')">Log in</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 FeeFlow. All rights reserved.</span>
+    <div class="footer-social"><a href="#">Instagram</a><a href="#">Pinterest</a></div>
+  </div>
+</footer>
+
+<script>
+// ---------- Splash screen ----------
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('splash').classList.add('hide'), 1500);
+});
+
+// ---------- SPA-style navigation ----------
+const header = document.getElementById('site-header');
+
+function navigate(section) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('section-' + section).classList.add('active');
+  document.querySelectorAll('nav a[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === section));
+  window.scrollTo(0, 0);
+
+  if (section === 'home') {
+    header.classList.remove('solid');
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  } else {
+    header.classList.add('solid');
+  }
+}
+
+window.addEventListener('scroll', () => {
+  if (document.getElementById('section-home').classList.contains('active')) {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  }
+});
+
+// ---------- Newsletter ----------
+function handleNewsletter() {
+  const input = document.getElementById('newsletter-email');
+  const msg = document.getElementById('newsletter-msg');
+  const email = input.value.trim();
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!valid) { msg.textContent = 'Enter a valid email address.'; msg.style.color = '#c98b8b'; return; }
+  msg.textContent = 'Thanks for subscribing.'; msg.style.color = '#B8A88F'; input.value = '';
+}
+
+// ---------- Contact form ----------
+function handleContact(event) {
+  event.preventDefault();
+  const name = document.getElementById('contact-name');
+  const email = document.getElementById('contact-email');
+  const message = document.getElementById('contact-message');
+  let ok = true;
+  ok = validateField(name, name.value.trim().length > 0, 'Enter your name.') && ok;
+  ok = validateField(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()), 'Enter a valid email.') && ok;
+  ok = validateField(message, message.value.trim().length > 5, 'Message is too short.') && ok;
+  if (!ok) return false;
+  document.getElementById('contact-success').classList.add('show');
+  event.target.reset();
+  return false;
+}
+
+function validateField(field, isValid, errorMsg) {
+  const errorEl = document.getElementById(field.id + '-error');
+  if (!isValid) { if (errorEl) { errorEl.textContent = errorMsg; errorEl.classList.add('show'); } return false; }
+  if (errorEl) errorEl.classList.remove('show');
+  return true;
+}
+
+// ---------- Sign up / Log in ----------
+function showAuth(mode) {
+  document.querySelectorAll('.auth-toggle button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+  document.getElementById('tab-' + mode).classList.add('active');
+  document.getElementById('form-' + mode).classList.add('active');
+}
+
+function handleSignup(event) {
+  event.preventDefault();
+  const email = document.getElementById('signup-email');
+  const pass = document.getElementById('signup-password');
+  const confirm = document.getElementById('signup-confirm');
+  let ok = true;
+  ok = validateField(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()), 'Enter a valid email.') && ok;
+  ok = validateField(pass, pass.value.length >= 6, 'Password must be at least 6 characters.') && ok;
+  ok = validateField(confirm, confirm.value === pass.value && confirm.value.length > 0, 'Passwords do not match.') && ok;
+  if (!ok) return false;
+  document.getElementById('signup-success').classList.add('show');
+  event.target.reset();
+  return false;
+}
+
+function handleLogin(event) {
+  event.preventDefault();
+  const email = document.getElementById('login-email');
+  const pass = document.getElementById('login-password');
+  let ok = true;
+  ok = validateField(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()), 'Enter a valid email.') && ok;
+  ok = validateField(pass, pass.value.length > 0, 'Enter your password.') && ok;
+  if (!ok) return false;
+  document.getElementById('login-success').classList.add('show');
+  event.target.reset();
+  return false;
+}
+</script>
+
+</body>
+</html>

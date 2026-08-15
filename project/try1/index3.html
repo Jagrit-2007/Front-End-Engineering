@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FEEFLOW — Haute Couture Atelier</title>
+  
+  <!-- Fonts: Italian Didone Serif + Clean Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. OCEAN TEAL PALETTE
+       ========================================================================== */
+    :root {
+      --deep-teal:      #042227; /* 01 DEEP TEAL */
+      --petrol-teal:    #083E46; /* 02 PETROL TEAL */
+      --peacock-teal:   #0E5561; /* 03 PEACOCK TEAL */
+      --ocean-teal:     #117180; /* 04 OCEAN TEAL */
+      --turquoise-teal: #168E9F; /* 05 TURQUOISE TEAL */
+      --dusty-teal:     #4E98A4; /* 06 DUSTY TEAL */
+      --seafoam-teal:   #7BB5BD; /* 07 SEAFOAM TEAL */
+      --spearmint-teal: #9AC9CF; /* 08 SPEARMINT TEAL */
+      --sky-teal:       #BDDDE0; /* 09 SKY TEAL */
+      --mist-teal:      #E8F3F4; /* 10 MIST TEAL */
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--mist-teal);
+      color: var(--deep-teal);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { border: none; background: none; font-family: inherit; cursor: pointer; color: inherit; }
+    img { max-width: 100%; display: block; object-fit: cover; }
+
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3.5rem;
+    }
+
+    /* Custom Teal Scrollbar for subpages */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--mist-teal); }
+    ::-webkit-scrollbar-thumb { background: var(--ocean-teal); }
+
+    /* ==========================================================================
+       2. LAYOUT ENGINE: 1-PAGE HOME vs MULTI-PAGE SUBPAGES
+       ========================================================================== */
+
+    /* --- MODE A: HOME PAGE (STRICT 100VH 1-PAGE VIEWPORT) --- */
+    body.home-mode {
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden; /* STRICT SINGLE PAGE LOCK */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    body.home-mode .site-header {
+      height: 80px;
+      flex-shrink: 0;
+      border-bottom: 1px solid rgba(8, 62, 70, 0.15);
+      background: rgba(232, 243, 244, 0.95);
+    }
+
+    body.home-mode .site-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    body.home-mode .site-footer {
+      height: 50px;
+      flex-shrink: 0;
+      border-top: 1px solid rgba(8, 62, 70, 0.15);
+      background-color: transparent;
+    }
+
+    body.home-mode .footer-expanded { display: none !important; }
+    body.home-mode .footer-minimal { display: flex !important; }
+
+    /* --- MODE B: SUBPAGES (SCROLLABLE MULTI-PAGE) --- */
+    body.subpage-mode {
+      height: auto;
+      min-height: 100vh;
+      overflow-y: auto; /* ALLOWS SCROLLING */
+      display: block;
+    }
+
+    body.subpage-mode .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: 80px;
+      background: rgba(232, 243, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(8, 62, 70, 0.15);
+    }
+
+    body.subpage-mode .site-main {
+      padding-top: 3rem;
+      padding-bottom: 5rem;
+    }
+
+    body.subpage-mode .site-footer {
+      background-color: var(--deep-teal);
+      color: var(--mist-teal);
+      padding: 5rem 0 3rem 0;
+      border-top: 1px solid var(--peacock-teal);
+    }
+
+    body.subpage-mode .footer-minimal { display: none !important; }
+    body.subpage-mode .footer-expanded { display: block !important; }
+
+    /* ==========================================================================
+       3. HEADER NAVIGATION (GLOBAL)
+       ========================================================================== */
+    .site-header {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .brand-logo {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      color: var(--deep-teal);
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2.8rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      font-weight: 500;
+      color: var(--petrol-teal);
+      padding: 0.4rem 0;
+      position: relative;
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 1.5px;
+      background-color: var(--ocean-teal);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link.active, .nav-link:hover { color: var(--ocean-teal); }
+    .nav-link.active::after { width: 100%; }
+
+    .bag-btn {
+      background: var(--deep-teal);
+      color: var(--mist-teal);
+      padding: 0.6rem 1.4rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      transition: var(--transition-smooth);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .bag-btn:hover { background-color: var(--ocean-teal); }
+
+    .bag-badge {
+      background-color: var(--turquoise-teal);
+      color: #FFF;
+      font-size: 0.65rem;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+
+    /* ==========================================================================
+       4. MAIN VIEWS (PAGE ROUTER)
+       ========================================================================== */
+    .site-main { width: 100%; }
+
+    .page-view {
+      display: none;
+      width: 100%;
+    }
+
+    .page-view.active { display: block; }
+
+    /* --- HOME VIEW (HERO SPLIT) --- */
+    .home-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .home-caption {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: var(--ocean-teal);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .home-title {
+      font-size: clamp(2.8rem, 4.2vw, 4.5rem);
+      color: var(--deep-teal);
+      margin-bottom: 1rem;
+    }
+
+    .home-title i {
+      font-style: italic;
+      color: var(--ocean-teal);
+      font-weight: 300;
+    }
+
+    .home-desc {
+      font-size: 0.95rem;
+      color: var(--petrol-teal);
+      max-width: 480px;
+      margin-bottom: 2rem;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .look-swapper {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .look-btn {
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--spearmint-teal);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--petrol-teal);
+      transition: var(--transition-smooth);
+    }
+
+    .look-btn.active, .look-btn:hover {
+      background-color: var(--deep-teal);
+      color: var(--mist-teal);
+      border-color: var(--deep-teal);
+    }
+
+    .cta-group { display: flex; gap: 1.2rem; }
+
+    .btn-primary {
+      background-color: var(--deep-teal);
+      color: var(--mist-teal);
+      padding: 1rem 2.2rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      border: 1px solid var(--deep-teal);
+      transition: var(--transition-smooth);
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--ocean-teal);
+      border-color: var(--ocean-teal);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--deep-teal);
+      padding: 1rem 2.2rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      border: 1px solid rgba(8, 62, 70, 0.3);
+      transition: var(--transition-smooth);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--deep-teal);
+      background-color: rgba(255,255,255,0.4);
+    }
+
+    .home-stage {
+      position: relative;
+      height: 100%;
+      max-height: 520px;
+      background-color: var(--sky-teal);
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(4, 34, 39, 0.08);
+    }
+
+    .home-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--transition-smooth);
+    }
+
+    .home-stage:hover img { transform: scale(1.04); }
+
+    .home-badge {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background-color: var(--deep-teal);
+      color: var(--mist-teal);
+      padding: 1.4rem;
+      max-width: 250px;
+      border-left: 3px solid var(--turquoise-teal);
+    }
+
+    .home-badge span {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--seafoam-teal);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    /* --- COLLECTIONS VIEW --- */
+    .page-title-area {
+      text-align: center;
+      max-width: 700px;
+      margin: 2rem auto 3.5rem auto;
+    }
+
+    .page-title-area h1 { font-size: 3.5rem; color: var(--deep-teal); margin-bottom: 0.5rem; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5rem;
+    }
+
+    .product-card { cursor: pointer; }
+
+    .product-thumb {
+      position: relative;
+      width: 100%;
+      padding-top: 135%;
+      background-color: var(--sky-teal);
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+    }
+
+    .product-thumb img {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--transition-smooth);
+    }
+
+    .product-card:hover .product-thumb img { transform: scale(1.06); }
+
+    .product-meta { display: flex; justify-content: space-between; align-items: baseline; }
+    .product-meta h3 { font-size: 1.2rem; }
+    .product-price { font-size: 0.85rem; color: var(--petrol-teal); font-weight: 600; }
+
+    /* --- ATELIER VIEW --- */
+    .atelier-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 2rem;
+    }
+
+    /* --- EDITORIAL VIEW --- */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 2rem;
+    }
+
+    .editorial-item img {
+      width: 100%; height: 600px; object-fit: cover; margin-bottom: 1rem;
+    }
+
+    /* ==========================================================================
+       5. FOOTER COMPONENT (DUAL MODE)
+       ========================================================================== */
+    /* MINIMAL FOOTER (HOME 100VH MODE) */
+    .footer-minimal {
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      font-size: 0.72rem;
+      color: var(--petrol-teal);
+    }
+
+    .palette-strip { display: flex; align-items: center; gap: 0.6rem; }
+    .palette-swatches { display: flex; gap: 4px; }
+    .swatch { width: 10px; height: 10px; border-radius: 50%; }
+
+    /* EXPANDED FOOTER (SUBPAGES MULTI-SCREEN MODE) */
+    .footer-expanded-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-col h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 1.5rem;
+      color: var(--turquoise-teal);
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .footer-expanded-bottom {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--petrol-teal);
+      padding-top: 2rem;
+      font-size: 0.75rem;
+      opacity: 0.6;
+    }
+
+    /* ==========================================================================
+       6. SHOPPING DRAWER OVERLAY
+       ========================================================================== */
+    .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(4, 34, 39, 0.6);
+      backdrop-filter: blur(6px); z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+    }
+    .drawer-overlay.active { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed; top: 0; right: 0; width: 380px; height: 100vh;
+      background-color: var(--mist-teal); border-left: 1px solid var(--spearmint-teal);
+      z-index: 2001; transform: translateX(100%); transition: transform 0.4s var(--transition-smooth);
+      padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .drawer.active { transform: translateX(0); }
+  </style>
+</head>
+
+<body class="home-mode"> <!-- Defaults to 1-Page Home Lock Mode -->
+
+  <!-- ==========================================================================
+     1. SITE HEADER (DIRECT BODY CHILD)
+     ========================================================================== -->
+  <header class="site-header">
+    <div class="container header-wrapper">
+      <a href="#" class="brand-logo" onclick="navigateTo('home')">FEEFLOW</a>
+
+      <nav>
+        <ul>
+          <li><a href="#home" class="nav-link active" id="nav-home" onclick="navigateTo('home')">Archive 2026</a></li>
+          <li><a href="#collections" class="nav-link" id="nav-collections" onclick="navigateTo('collections')">Collections</a></li>
+          <li><a href="#atelier" class="nav-link" id="nav-atelier" onclick="navigateTo('atelier')">Atelier</a></li>
+          <li><a href="#editorial" class="nav-link" id="nav-editorial" onclick="navigateTo('editorial')">Lookbook</a></li>
+          <li><a href="#concierge" class="nav-link" id="nav-concierge" onclick="navigateTo('concierge')">Concierge</a></li>
+        </ul>
+      </nav>
+
+      <button class="bag-btn" onclick="toggleBag()">
+        Bag <span class="bag-badge" id="bag-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+     2. SITE MAIN (DIRECT BODY CHILD - HOUSES ROUTED VIEWS)
+     ========================================================================== -->
+  <main class="site-main">
+
+    <!-- VIEW 1: HOME PAGE (STRICT 1-PAGE SCREEN) -->
+    <section id="view-home" class="page-view active">
+      <div class="container home-hero-grid">
+        <div class="home-content">
+          <span class="home-caption">Palette N°02 — Ocean Teal Monolith</span>
+          <h1 class="home-title" id="home-title">Draped <i>Silk</i> & Deep Petrol Trench</h1>
+          <p class="home-desc" id="home-desc">
+            Structured outerwear tailored from Japanese fluid silk-wool gabardine. Designed with minimalist architectural lines and deep ocean undertones.
+          </p>
+
+          <!-- Interactive Garment Selector -->
+          <div class="look-swapper">
+            <button class="look-btn active" onclick="switchLook(0, this)">Look 01</button>
+            <button class="look-btn" onclick="switchLook(1, this)">Look 02</button>
+            <button class="look-btn" onclick="switchLook(2, this)">Look 03</button>
+          </div>
+
+          <div class="cta-group">
+            <button class="btn-primary" onclick="addToBag('Architectural Trench', 2450)">Acquire Look — <span id="home-price">$2,450</span></button>
+            <button class="btn-outline" onclick="navigateTo('collections')">Browse Catalog</button>
+          </div>
+        </div>
+
+        <div class="home-stage">
+          <img id="home-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=80" alt="Ocean Teal Look" />
+          <div class="home-badge">
+            <span id="home-code">Ref. 01 — Deep Teal</span>
+            <h4 id="home-fabric">100% Wild Silk & Virgin Wool</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: COLLECTIONS (MULTI-PAGE SCROLLABLE) -->
+    <section id="view-collections" class="page-view">
+      <div class="container">
+        <div class="page-title-area">
+          <h1>The Collections</h1>
+          <p>Limited sartorial creations tailored in European micro-ateliers.</p>
+        </div>
+        <div class="products-grid" id="products-grid">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ATELIER (MULTI-PAGE SCROLLABLE) -->
+    <section id="view-atelier" class="page-view">
+      <div class="container">
+        <div class="atelier-grid">
+          <div>
+            <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.3em; color:var(--ocean-teal);">Atelier Manifesto</span>
+            <h2 style="font-size:3rem; margin:1rem 0;">Architectural Restraint</h2>
+            <p style="font-size:1.05rem; color:var(--petrol-teal); font-weight:300; margin-bottom:1.5rem;">
+              We eliminate fast-fashion clutter. Each garment is meticulously drafted using 3D structural draping techniques to align with natural body motion.
+            </p>
+          </div>
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80" alt="Craftsmanship" style="height:480px; width:100%; object-fit:cover;" />
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: EDITORIAL LOOKBOOK -->
+    <section id="view-editorial" class="page-view">
+      <div class="container">
+        <div class="page-title-area">
+          <h1>Editorial Study</h1>
+          <p>Autumn / Winter Visual Exploration in Ocean Teal Shades.</p>
+        </div>
+        <div class="editorial-grid">
+          <div class="editorial-item">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" alt="Look 1" />
+            <h3>I. Gabardine Trench</h3>
+          </div>
+          <div class="editorial-item">
+            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80" alt="Look 2" />
+            <h3>II. Fluid Tailoring</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: CONCIERGE -->
+    <section id="view-concierge" class="page-view">
+      <div class="container">
+        <div class="page-title-area">
+          <h1>Private Concierge</h1>
+          <p>Book private fittings at Paris or Milan salons.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+     3. SITE FOOTER (DIRECT BODY CHILD - ADAPTS AUTOMATICALLY TO PAGES)
+     ========================================================================== -->
+  <footer class="site-footer">
+    
+    <!-- Minimal Footer (Renders ON HOME PAGE to fit strict 100vh lock) -->
+    <div class="container footer-minimal">
+      <p>&copy; 2026 FEEFLOW. Single Screen Viewport.</p>
+      <div class="palette-strip">
+        <span>Ocean Teal Palette:</span>
+        <div class="palette-swatches">
+          <div class="swatch" style="background:#042227;" title="Deep Teal"></div>
+          <div class="swatch" style="background:#083E46;" title="Petrol Teal"></div>
+          <div class="swatch" style="background:#0E5561;" title="Peacock Teal"></div>
+          <div class="swatch" style="background:#117180;" title="Ocean Teal"></div>
+          <div class="swatch" style="background:#168E9F;" title="Turquoise Teal"></div>
+          <div class="swatch" style="background:#7BB5BD;" title="Seafoam Teal"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expanded Multi-Column Footer (Renders ON MULTI-SCREEN SUBPAGES) -->
+    <div class="container footer-expanded">
+      <div class="footer-expanded-grid">
+        <div>
+          <h3 style="font-family: var(--font-serif); font-size:2rem; letter-spacing:0.3em; margin-bottom:1rem; color:var(--sky-teal);">FEEFLOW</h3>
+          <p style="font-size:0.85rem; opacity:0.7; max-width:280px;">Editorial haute-couture archives and bespoke client curation.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+            <li><a href="#" onclick="navigateTo('collections')">Collections</a></li>
+            <li><a href="#" onclick="navigateTo('atelier')">Atelier</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Client Care</h4>
+          <ul>
+            <li><a href="#" onclick="navigateTo('concierge')">Bespoke Fittings</a></li>
+            <li><a href="#">Garment Care</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Teal Spectrum</h4>
+          <ul>
+            <li>Deep Teal (#042227)</li>
+            <li>Ocean Teal (#117180)</li>
+            <li>Mist Teal (#E8F3F4)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-expanded-bottom">
+        <p>&copy; 2026 FEEFLOW Haute Couture.</p>
+        <p>Architectural Design System</p>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- ==========================================================================
+     4. OVERLAYS (BAG DRAWER)
+     ========================================================================== -->
+  <div class="drawer-overlay" id="drawer-overlay" onclick="toggleBag()"></div>
+  <aside class="drawer" id="drawer">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--spearmint-teal); padding-bottom:1rem;">
+        <h3 style="font-family: var(--font-serif); font-size:1.5rem;">Shopping Bag</h3>
+        <button onclick="toggleBag()" style="font-size:1.5rem;">&times;</button>
+      </div>
+      <div id="drawer-items" style="padding: 2rem 0; font-size:0.85rem; color: var(--petrol-teal);">
+        Bag is currently empty.
+      </div>
+    </div>
+    <div>
+      <div style="display:flex; justify-content:space-between; margin-bottom:1.5rem; font-weight:600;">
+        <span>Total</span>
+        <span id="bag-total">$0.00</span>
+      </div>
+      <button class="btn-primary" style="width:100%; text-align:center;" onclick="alert('Proceeding to Private Client Concierge.')">Request Acquisition</button>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+     5. CONTROLLER JAVASCRIPT
+     ========================================================================== -->
+  <script>
+    const HOME_LOOKS = [
+      {
+        title: "Draped <i>Silk</i> & Deep Petrol Trench",
+        price: "$2,450",
+        code: "Ref. 01 — Deep Teal",
+        fabric: "100% Wild Silk & Virgin Wool",
+        desc: "Structured outerwear tailored from Japanese fluid silk-wool gabardine. Designed with minimalist architectural lines and deep ocean undertones.",
+        img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        title: "Monastic <i>Column</i> Teal Suit",
+        price: "$1,890",
+        code: "Ref. 02 — Petrol Teal",
+        fabric: "Double-Faced Crepe de Chine",
+        desc: "A relaxed drop-shoulder blazer with wide fluid trousers. Hand-finished seams crafted in our Milanese micro-atelier.",
+        img: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        title: "Asymmetric <i>Seafoam</i> Draped Gown",
+        price: "$3,200",
+        code: "Ref. 03 — Seafoam Teal",
+        fabric: "Heavy Silk Radzmir",
+        desc: "An ethereal floor-length silhouette with hand-pleated bias folds that flow gracefully with body movement.",
+        img: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=80"
+      }
+    ];
+
+    const PRODUCTS = [
+      { name: 'Architectural Trench', price: 2450, image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80' },
+      { name: 'Monastic Tailored Blazer', price: 1850, image: 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=800&q=80' },
+      { name: 'Draped Silk Gown', price: 3200, image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80' },
+      { name: 'Wide Column Trouser', price: 890, image: 'https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    let cart = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+    });
+
+    /* SPA Router: Controls Body Mode (100vh lock vs subpage scroll) */
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+
+      const targetView = document.getElementById(`view-${pageId}`);
+      if (targetView) targetView.classList.add('active');
+
+      const targetNav = document.getElementById(`nav-${pageId}`);
+      if (targetNav) targetNav.classList.add('active');
+
+      if (pageId === 'home') {
+        document.body.className = 'home-mode'; // Locks layout into 100vh header+main+footer
+      } else {
+        document.body.className = 'subpage-mode'; // Unlocks normal page scrolling
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function switchLook(index, btnEl) {
+      document.querySelectorAll('.look-btn').forEach(btn => btn.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      const look = HOME_LOOKS[index];
+      document.getElementById('home-title').innerHTML = look.title;
+      document.getElementById('home-price').textContent = look.price;
+      document.getElementById('home-desc').textContent = look.desc;
+      document.getElementById('home-code').textContent = look.code;
+      document.getElementById('home-fabric').textContent = look.fabric;
+      document.getElementById('home-img').src = look.img;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      grid.innerHTML = PRODUCTS.map(item => `
+        <div class="product-card" onclick="addToBag('${item.name}', ${item.price})">
+          <div class="product-thumb">
+            <img src="${item.image}" alt="${item.name}" />
+          </div>
+          <div class="product-meta">
+            <h3>${item.name}</h3>
+            <span class="product-price">$${item.price.toLocaleString()}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleBag() {
+      document.getElementById('drawer-overlay').classList.toggle('active');
+      document.getElementById('drawer').classList.toggle('active');
+    }
+
+    function addToBag(name, price) {
+      cart.push({ name, price });
+      updateBagUI();
+      toggleBag();
+    }
+
+    function updateBagUI() {
+      document.getElementById('bag-count').textContent = cart.length;
+      const drawerList = document.getElementById('drawer-items');
+
+      if (cart.length === 0) {
+        drawerList.innerHTML = 'Your bag is empty.';
+        document.getElementById('bag-total').textContent = '$0.00';
+        return;
+      }
+
+      drawerList.innerHTML = cart.map((item) => `
+        <div style="display:flex; justify-content:space-between; margin-bottom:1rem; border-bottom:1px solid var(--spearmint-teal); padding-bottom:0.5rem;">
+          <div>
+            <strong>${item.name}</strong>
+            <div style="font-size:0.75rem; color:var(--dusty-teal);">$${item.price.toLocaleString()}</div>
+          </div>
+        </div>
+      `).join('');
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById('bag-total').textContent = `$${total.toLocaleString()}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FEEFLOW — Home</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-home">
+
+  <!-- Splash / intro screen -->
+  <div id="splash" class="splash">
+    <div class="splash-inner">
+      <h1 class="logo-wordmark">FEEFLOW</h1>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header id="site-header" class="site-header transparent">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="FeeFlow home">FEEFLOW</a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="men.html">Men</a>
+        <a href="women.html">Women</a>
+        <a href="about.html">About Us</a>
+        <a href="team.html">Our Team</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="auth.html" class="auth-link">Sign Up / Log In</a>
+      </nav>
+
+      <button id="mobile-nav-toggle" class="mobile-nav-toggle" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero: split panels -->
+  <main id="main" class="main-content">
+    <section class="hero hero-split" id="hero">
+      <a href="men.html" class="hero-panel hero-men" aria-label="Shop men">
+        <div class="overlay"></div>
+        <div class="panel-content">
+          <span class="category-label">Men</span>
+          <span class="cta-link">Shop now</span>
+        </div>
+      </a>
+
+      <a href="women.html" class="hero-panel hero-women" aria-label="Shop women">
+        <div class="overlay"></div>
+        <div class="panel-content">
+          <span class="category-label">Women</span>
+          <span class="cta-link">Shop now</span>
+        </div>
+      </a>
+
+      <div class="hero-wordmark">FEEFLOW</div>
+    </section>
+
+    <!-- Sections: Trending, New Arrivals, Editor's Picks -->
+    <section class="section section-trending" id="trending">
+      <div class="container">
+        <h2 class="section-title">Trending</h2>
+        <div class="product-grid" id="trending-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-new" id="new-arrivals">
+      <div class="container">
+        <h2 class="section-title">New arrivals</h2>
+        <div class="product-grid" id="new-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-editors" id="editors-picks">
+      <div class="container">
+        <h2 class="section-title">Editor's picks</h2>
+        <div class="product-grid" id="editors-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">FEEFLOW</div>
+      <nav class="footer-nav">
+        <a href="about.html">About Us</a>
+        <a href="team.html">Our Team</a>
+        <a href="contact.html">Contact</a>
+        <a href="auth.html">Sign Up / Log In</a>
+      </nav>
+      <div class="copyright">© <span id="year"></span> FeeFlow. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Shared data and scripts -->
+  <script src="data.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>
