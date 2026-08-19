@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <style>
+        .box{
+            width: 800px;
+            margin: auto;
+            border: 2px solid black;
+
+        }
+        .square{
+            width: 20px;
+            height: 20px;
+            background: rgb(203, 13, 143);
+            position: relative;
+            animation: mymoves 5s 1 forwards;
+            animation-play-state: paused;
+        }
+        #start:checked ~ .box .square{
+            animation-play-state: running;
+        }
+        @keyframes mymoves {
+             0%{left: 0px;top: 0px;}
+            25%{left: 50px;top: 0px;}
+            50%{left: 100px;top: 0px;}
+            75%{left: 150px;top: 0px;}
+            100%{left:200px;top: 0px;}
+        }
+        @keyframes mymoves{
+            0%{width: 0px;}
+            100%{width: 800px;}
+        }
+        .load{
+            width: 600px;
+            margin: auto;
+        }
+        
+    </style>
+</head>
+<body>
+    <input type="checkbox" id="start">
+    <label for="start">Start Loading...</label>
+    <div class="box">
+        <div class="square"></div>
+    </div>
+    <div class="load">Loading...</div>
+</body>
+</html>

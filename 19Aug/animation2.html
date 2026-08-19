@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .square{
+            width: 20px;
+            height: 20px;
+            background-color: red;
+
+            /*default position is default*/
+            
+            position: relative;
+            animation: mymoves 5s infinite;
+        }
+        @keyframes mymoves{
+            0% {left:0px; top:0px}
+            25% {left: 300px; top: 0px;}
+            50% {left: 300px; top: 200px;}
+            75% {left: 0px; top: 200px;}
+            100% {left: 0px; top: 0px;}
+        }
+    </style>
+</head>
+<body>
+    <div class="square"></div>
+</body>
+</html>

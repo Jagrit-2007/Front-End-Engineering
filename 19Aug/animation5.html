@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /*LOADING BAR*/
+        .container{
+            width: 400px;
+            margin: auto;
+            border: 2px solid blue;
+        }
+        .square{
+            width: 20px;
+            height: 20px;
+            background-color: red;
+            position: relative;
+            animation: mymoves 5s 1 forwards;
+        }
+        @keyframes mymoves {
+            0% {width: 0px;}
+            100% {width: 400px;}
+        }
+        .load{
+            width: 400px;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="square"></div>
+    </div>
+    <div class="load">Loading...</div>
+</body>
+</html>

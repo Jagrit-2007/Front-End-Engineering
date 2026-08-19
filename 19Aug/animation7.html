@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Open Webpage after Loading , url me vo ayegi jo webpage show krna h,  5 seconds h -->
+
+    <meta http-equiv="refresh" content="2; url=animation5.html">
+    <title>Document</title>
+
+    <style>
+        .spinner{
+            width: 60px;
+            height: 60px;
+            margin: auto;
+            border: 6px solid rgb(0, 0, 0);
+            border-top: 6px solid rgb(227, 137, 224);
+            border-radius: 50px;
+            animation: spinAnim 1s infinite linear;
+        }
+        @keyframes spinAnim {
+            0% {transform: rotate(0deg);}
+            100% {transform: rotate(360deg);}
+        }
+    </style>
+</head>
+<body>
+    <div class="spinner"></div>
+</body>
+</html>
