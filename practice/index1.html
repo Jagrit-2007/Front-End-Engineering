@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        #h1{
+            /* "vh" is viewport height and "vw" is viewport width, viewport is visible screen
+            may it be laptop or phone it adjust itself, used for responsive page desgins */
+            height: 5vh;
+            width: 96.5vw;
+            border: 2px solid black;
+            margin: 2px;
+            padding: 10px;
+        }
+        #p1{
+            /* 1rem == 16px */
+            font-size: 1rem;
+        }
+        #p2{
+            font-size: 2rem;
+        }
+        #p3{
+            font-size: 3rem;
+        }
+        /* "%" is used by child to calculate relative size of parent, like box is child class it will be adjusted by % as
+        its parent class which is "container" so 100% = 500px */
+        .container{
+            height: 500px;
+            width: 500px;
+            border: 3px solid black;
+        }
+        .box{
+            height: 50%;
+            width: 50%;
+            background-color: rgb(211, 88, 88);
+        }
+
+    </style>
+</head>
+<body>
+
+    UNITS : px, vh,vw, %, rem .... 
+    classes are selected by "."
+    id are selected by "#"
+
+    <h1 id="h1">Hello<h1>
+    <p id="p1">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eaque quis reprehenderit quae unde voluptate quasi natus tempore voluptatum error illo dolorem maiores ex aspernatur, iure expedita pariatur nesciunt explicabo? Nihil!</p>
+    <p id="p2">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eaque quis reprehenderit quae unde voluptate quasi natus tempore voluptatum error illo dolorem maiores ex aspernatur, iure expedita pariatur nesciunt explicabo? Nihil!</p>
+    <p id="p3">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eaque quis reprehenderit quae unde voluptate quasi natus tempore voluptatum error illo dolorem maiores ex aspernatur, iure expedita pariatur nesciunt explicabo? Nihil!</p>
+
+    <div class="container">
+        <div class="box"></div>
+    </div>
+
+</body>
+</html>
