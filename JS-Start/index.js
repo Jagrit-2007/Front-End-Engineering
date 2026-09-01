@@ -97,11 +97,101 @@ var num1 = prompt("enter first number: "); // 5
 var num2 = prompt("enter second number: "); // 5
 sum = num1 + num2;
 console.log("sum is : ", sum); // 55 NOT 10 because 5 and 5 are string not int its string by default
+console.log(typeof sum); // string
 
 // "prompt" takes input as string
 
-var num3 = parseInt(prompt("enter 1st num: "));
-var num4 = parseInt(prompt("enter 1st num: "));
+var num3 = parseInt(prompt("enter 1st num: ")); // 5
+var num4 = parseInt(prompt("enter 1st num: ")); // 5
 sum1 = num3 + num4;
-console.log("sum is : ", sum1);
+console.log("sum is : ", sum1); // 10
+console.log(typeof sum1); // number
 
+// // WE COULD HAVE ALSO DONE TYPECASTING later i.e
+// var num = prompt("num: ");
+// parseInt(num)
+// console.log(typeof num); // string
+// console.log(typeof parseInt(num)); // number
+
+// to convert string to float : parseFloat
+
+// string to number : Number()
+// float or num to string : String()
+
+// confirm() in JS is used to display a modal dialoge box with message and two buttons ; "OK" and "Cancel"
+
+let X = confirm("DO you want to continue? :");
+console.log(X);
+console.log(typeof(X));
+
+// typeof is both "property" and "method" 
+
+// using typeof as property : console.log(typeof X)
+// using typeof as method : console.log(typeof(X))
+
+// ****************************************************************************************************************************
+
+// CONDITIONAL STATEMENTS
+
+let i = 10;
+
+// nested if else
+if(i == 10)
+{
+    if(i < 15)
+    {
+        console.log(`i is smaller than 15`);
+        if(i < 12)
+        {
+            console.log(`i is smaller than 12 also`);
+        }
+    }
+}
+
+// ladder if else
+
+if(i == 9)
+{
+    console.log("i = 9");
+}
+else if(i == 8)
+{
+    console.log("i == 8");
+}
+else if(i == 10)
+{
+    console.log("i == 10");
+}
+
+// the below method is called "back tick notation" , "`" is back tick
+let Y = 100;
+console.log(`Y  = ${Y}`);  // Y = 100
+
+// CALCULATOR
+
+let NUM1 = parseInt(prompt("enter num1"));
+let NUM2 = parseInt(prompt("enter num2: "));
+let RES = null; // let RES; it's okay also it will be just undefined
+
+let operator = prompt("Enter (+, -, /, *): ");
+
+switch(operator){
+    case '+':
+        RES = NUM1 + NUM2;
+        console.log(RES);
+        break;
+    case '-':
+        RES = NUM1 - NUM2;
+        console.log(RES);
+        break;
+    case '/':
+        RES = NUM1 / NUM2;
+        console.log(RES);
+        break;
+    case '*':
+        RES = NUM1 * NUM2;
+        console.log(RES); 
+        break;
+    default:
+        console.log("Please enter a valid operator only (+, -, /, *) !");               
+}

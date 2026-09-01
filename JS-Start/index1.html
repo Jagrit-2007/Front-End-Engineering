@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div id="myheading1" style="border-style:solid; width: fit-content; margin: auto;"></div>
+    <br>
+    <div id="myheading2" style="border-style:solid; width: fit-content; margin: auto;"></div>
+
+    <h1 align="center" id="hclass"></h1>
+
+    <script>
+
+        // Selecting any element by id we use : document.getElementById("id-selector");
+
+        // innerHTML property : // sets content as HTML content through JavaScript
+
+        let obj1 = document.getElementById("myheading1");
+        obj1.innerHTML = "innerHTML property"; 
+
+        // innerText property : // sets content as simple text through JavaScript
+
+        let obj2 = document.getElementById("myheading2");
+        obj2.innerText = "innerText property";
+
+        let num = parseInt(prompt("enter the number: "));
+        let res = document.getElementById("hclass");
+
+        if(num % 2 == 0){
+            res.innerHTML = `${num} is Even`;
+        }
+        else{
+            res.innerHTML = `${num} is ODD`;
+        }
+    </script>
+</body>
+</html>
