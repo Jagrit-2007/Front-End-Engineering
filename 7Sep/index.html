@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div id="listContainer"></div>
+
+    <script>
+
+        // num = 1;
+        // while(num <= 20){
+
+        //     if(num % 2 == 0){
+        //         document.write("");
+        //     }
+        //     else{
+        //         document.write("");
+        //     }
+
+        //     num = num + 1;
+
+        // }
+
+
+
+
+
+
+
+
+        // *******************************************************************************************************
+
+        // WAP to create an ordered list by first asking from the user that, how many items to add, and then name each item
+        // finally display the ordered number list
+
+        // let input = parseInt(prompt("How Many items do you want to add? "));
+        // let style = prompt("what number style you want? ");
+
+        // let listHTML = "<ol>"; // start order list
+
+        // for(let i = 1; i <= input; i++)
+        // {
+        //     let val = prompt(`Enter item ${i}: `);
+        //     listHTML += "<li>" + val + "</li>" // add each item
+        // }
+
+        // listHTML += "</ol>" ; // end ordered list
+        // // insert into poage
+        // document.getElementById("listContainer").innerHTML = listHTML;
+
+        //********************************************************************************************************
+
+
+
+
+
+        // next code
+
+        let n = prompt("How many items do you want to add?");
+        let choice = prompt(
+            "What number style do you want?\n" +
+            "1. Numbers (1, 2, 3)\n" +
+            "2. Uppercase Letters (A, B, C)\n" +
+            "3. Lowercase Letters (a, b, c)\n" +
+            "4. Uppercase Roman (I, II, III)\n" +
+            "5. Lowercase Roman (i, ii, iii)"
+        );
+
+        let type;
+
+        switch (choice) {
+            case "1":
+                type = "1";
+                break;
+
+            case "2":
+                type = "A";
+                break;
+
+            case "3":
+                type = "a";
+                break;
+
+            case "4":
+                type = "I";
+                break;
+
+            case "5":
+                type = "i";
+                break;
+
+            default:
+                type = "1";
+                alert("Invalid choice! Using numbers.");
+
+                // we stop code here by Error() constructor calling
+                throw new Error();
+            }
+            
+            let list = "<ol type='" + type + "'>";
+                
+            for (let i = 1; i <= n; i++) {
+                let item = prompt("Enter item " + i);
+                list += "<li>" + item + "</li>";
+            }
+
+            list += "</ol>";
+            document.getElementById("listContainer").innerHTML = list;
+
+
+
+
+            
+            // MAKE A CHESS BOARD WITH JS
+
+
+    
+    </script>
+</body>
+</html>
