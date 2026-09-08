@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <button name="btn1" onclick="myfun()">Click here</button>
+
+    <!-- More simpler way -->
+
+    <button name="btn2" onclick="alert(`Welcome user!`)">CLICK HERE</button>
+
+
+    <!-- getting text-field value -->
+
+    <input type="text" id="username">
+    <button type="button" onclick="showMsg()">Click me</button>
+
+    <script>
+
+        /*
+        DOUBLE EQUALS (==) : COMAPRES VALUE FIRST THEN, converts one of the operands datatype to be the same as other one
+        TRIPLE EQUALS(===) : FIRST COMPARES DATAYPES AND THEN VALUES*/
+
+        let a = 100; // number
+        let b = "100"; // string
+
+        console.log(a == b); // true
+        console.log(a === b); // false
+
+        // *******************************************************************************************************
+
+
+
+
+
+
+
+        // Loops : for, while, do while, for...in, for...of
+
+
+        // for..in : iterate over objects
+
+
+        // for..of : iterate over arrays
+
+
+        // ********************************************************************************************************
+
+
+
+
+
+
+
+
+        // FUNCTIONS
+
+        // in this code, the sum is accessible outside the function because it was assigned without decleration keyword(let,var or const)
+        // causing JavaScript to automatically creates a globa variable to it, check scope is called "SCOPE LOOKUP"
+        
+        function add(num1, num2){
+            sum = num1 + num2;
+            console.log(`Sum is : ${sum}`);
+        }
+        add(10, 5);
+        console.log(`Sum outside function: ${sum}`);
+
+        // now define sum by let
+
+        function add1(num1, num2){
+            let sum1 = num1 + num2;
+            console.log(`Sum is : ${sum1}`);
+        }
+        add1(10, 5);
+        // Uncaught ReferenceError: sum1 is not defined ,,,,,, bcus sum1 is local 
+        // console.log(`Sum outside function: ${sum1}`);  
+
+        // now, we have to use value of function by "return" keyword
+
+        function Add(num1, num2){
+
+            let sum2 = num1 + num2;
+            return sum2;
+        }
+
+        let result2 = Add(10,10);
+        console.log(`${result2}`); 
+
+        // *************************************************************************************************************
+
+
+
+
+        // IMPORTANT !!
+
+        // Built in keyword used to pass multiple arguments without giving parameteres in function!! its array like object
+
+        function add3(){
+
+            console.log(arguments); // all values store in arguments like as array like object
+
+            let length = arguments.length;
+            let sum3 = 0;
+
+            for(let i = 0; i < length; i++){
+                sum3 += arguments[i];
+            }
+            console.log(sum3);
+
+        }
+        add3(100,394,6,99,1,98,2);
+
+
+        // *****************************************************************************************************************
+
+
+        // Methods of Date Object
+
+        var d = new Date(); // The Date() constructor never takes any arguments
+
+        document.write("<b>Local string: </b>" + d.toLocaleString()+ "<br>");
+        // returns date, time
+
+        document.write("<b>Full month: </b>" +
+            d.toLocaleString('default', {month: 'long'}) + "<br>"
+        );
+
+        document.write("<b>Weekday Name: </b>" +
+            d.toLocaleString('default', {weekday: 'long'}) + "<br>"
+        );
+
+        document.write("<b>Hours: </b> " + d.getHours() + "<br>");
+
+        document.write("<b>Day: </b> " + d.getDay() + "<br>");
+
+        mnt = d.getMonth() + 1 // January is 0 , but then thats why we added 1 to make it 1
+        document.write("<b>Month: </b> " + mnt + "<br>");
+
+        document.write("<b>FullYear: </b> " + d.getFullYear() + "<br>");
+
+        document.write("<b>Minutes: </b> " + d.getMinutes() + "<br>");
+
+        document.write("<b>Seconds: </b> " + d.getSeconds() + "<br>");
+
+
+
+
+        
+        
+
+        // EVENTS 
+
+        // Event : change in state of an object is known as Event, when js code is included in HTML, it reacts over these events to allow
+        // us to execute required code or set of statements
+        // the process of reacting over these events is called "Event Handling"
+
+        // function call karna bhi ek event hai "onclick" ko click krne baad button se banaya jo, btn1 vala, line number 10
+
+        function myfun(){
+            alert("welcome to out portal");
+        }
+
+
+        // Creating text-field value
+
+        // lin no.17
+        function showMsg(name){
+            name = document.getElementById("username").value;
+            document.write(`<h2>Welcome ${name}!</h2>`);
+        }
+
+    </script>
+</body>
+</html>

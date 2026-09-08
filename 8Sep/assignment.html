@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1 id="gettingCalled"></h2>
+    <input type="text" id="username">
+    <input type="password" id="password">
+
+    <br>
+
+    <!-- // calling function -->
+    <button type="submit" onclick="checkTrue()">Submit</button>
+    <script>
+
+        function checkTrue(){
+
+            username = document.getElementById("username").value;
+            password = document.getElementById("password").value;
+
+            if(username == "Alok" && password == "1234"){
+                let msg = `Welcome ${username}`;
+                document.getElementById("gettingCalled").innerHTML = msg;
+            }
+            else{
+                let msg = `Invalid username & password`;
+                document.getElementById("gettingCalled").innerHTML = msg;
+            }
+            
+        }
+
+    </script>
+</body>
+</html>
