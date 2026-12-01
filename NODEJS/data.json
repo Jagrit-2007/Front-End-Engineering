@@ -1,0 +1,11 @@
+{
+    "data1" : {
+        "name" : "sam",
+        "age"  : 20
+    },
+
+    "data2" : {
+        "name" : "SAM",
+        "age" : 21
+    }
+}
