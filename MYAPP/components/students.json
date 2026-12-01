@@ -1,0 +1,44 @@
+[
+    {
+        "ID" : "1",
+        "Name" : "Ram kumar",
+        "Gender" : "Male",
+        "Class" : "G4",
+        "Email" : "ram@gmail.com"
+    },
+    {
+        "ID" : "2",
+        "Name" : "Kanta",
+        "Gender" : "Female",
+        "Class" : "G7",
+        "Email" : "kanta@gmail.com"
+    },
+    {
+        "ID" : "3",
+        "Name" : "Geetan",
+        "Gender" : "Male",
+        "Class" : "G8",
+        "Email" : "geetan@gmail.com"
+    },
+    {
+        "ID" : "4",
+        "Name" : "Anuj Sharma",
+        "Gender" : "Male",
+        "Class" : "G10",
+        "Email" : "anuj@gmail.com"
+    },
+    {
+        "ID" : "5",
+        "Name" : "Shruti",
+        "Gender" : "Female",
+        "Class" : "G1",
+        "Email" : "shruti@gmail.com"
+    },
+    {
+        "ID" : "6",
+        "Name" : "Komal",
+        "Gender" : "Maale",
+        "Class" : "G6",
+        "Email" : "komal@gmail.com"
+    }
+]

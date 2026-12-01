@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+
+        let data = true; // change this to false to check error
+        let myPromise = new Promise(function(resolve, reject){
+            if(data) {
+                resolve("Data loaded successfully");
+            } else {
+                reject("Data not loaded... some error occured");
+            }
+        });
+
+        console.log(myPromise); // Promise { <state>: "fulfilled", <value>: "Data loaded successfully" }
+
+        let data1 = false; // change this to false to check error
+        let myPromise1 = new Promise(function(resolve, reject){
+            if(data1) {
+                resolve("Data loaded successfully");
+            } else {
+                reject("Data not loaded... some error occured");
+            }
+        });
+
+       console.log(myPromise1); // Promise { <state>: "rejected", <reason>: "Data not loaded... some error occured" }  
+        
+        // there can be multiple "then" BUT NOT multiple "catch"
+       myPromise1.then(function(){
+        console.log("Data loaded");
+       }).catch(function(){
+        console.log("Data not found"); 
+       }) // Data not found
+    
+    
+    </script>
+    
+</body>
+</html>

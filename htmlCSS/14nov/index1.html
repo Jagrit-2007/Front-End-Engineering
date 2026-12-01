@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+
+        // WAP TO GENERATE USERNAMES FROM AN EXISTING ARRAYS OF userIDs only if the random number
+        // is not one bwteen thr range 0 to 4
+
+        let userIDs = [701, 702, 703, 704];
+        let promise = new Promise((resolve, reject) => {
+        let random = Math.floor(Math.random() * 10);
+
+        if (random > 4) {
+            resolve(random);
+        } else {
+            reject("Random number is between 0 and 4");
+        }});
+
+        promise.then((random) => {
+            let usernames = userIDs.map((id) => "User" + id);
+            console.log("Random Number:", random);
+            console.log("Usernames:", usernames);
+        }).catch((error) => {
+            console.log(error);
+        });
+    
+
+
+    </script>
+</body>
+</html>

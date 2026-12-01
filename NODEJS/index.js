@@ -143,3 +143,6 @@ var recursive = function(){
 }
 
 recursive();
+
+
+// display a running clock on console window

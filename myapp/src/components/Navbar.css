@@ -1,0 +1,18 @@
+nav{
+    border: 2px solid black;
+    background-color: blue;
+    height: 30px;
+    display: flex;
+    justify-content: space-around;
+}
+span{
+    border: 1px solid black;
+    border-radius: 2px;
+    padding: 5px;
+    background-color: azure;
+    box-shadow: 3px 3px 3px orange;
+    cursor: pointer;
+}
+span:hover{
+    box-shadow: 3px 3px 3px darkblue inset;
+}

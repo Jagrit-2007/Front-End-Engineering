@@ -1,0 +1,24 @@
+/* SYNTAX : 
+@keyframes animation-name{
+        keyframes-selector{
+            css-styles
+        }
+}
+*/
+
+.square{
+    width: 200px;
+    height: 200px;
+    background-color: green;
+    border: 2px solid navy;
+
+    animation: mycolor 1s 10; /* to play animation infinite number of time , use "infinite instead of 10 */
+
+    /* 5s is time of animation, 10 is no. of time*/
+}
+
+@keyframes mycolor{
+    from{background-color: yellow;}
+    to{background-color: green;}
+}
+
