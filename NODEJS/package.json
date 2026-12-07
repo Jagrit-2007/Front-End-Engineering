@@ -8,7 +8,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node index.js"
+    "start": "node index.js",
+    "assignment" : "node assignments.js"
   },
   "dependencies": {
     "prompt-sync": "^4.2.0"

@@ -119,30 +119,43 @@ fs.appendFile('multiplication.txt', tableappend, 'utf-8',
 
 // setInterval() , it's global timer function of Node.js
 
-setInterval(function(){
-    console.log('Hello! after every 1 second..');
-}, 1000);
+// setInterval(function(){
+//     console.log('Hello! after every 1 second..');
+// }, 1000);
 
-var i = 0;
-console.log(i);
-setInterval(function(){
-    i++;
-    console.log(i);
-}, 1000);
+// var i = 0;
+// console.log(i);
+// setInterval(function(){
+//     i++;
+//     console.log(i);
+// }, 1000);
 
 // setTimeout() , it's global timer function of node.js
 // executes callback function after specified seconds
 
-setTimeout(function(){
-    console.log("Hey!, appears after 3 seconds!..");
-}, 3000);
+// setTimeout(function(){
+//     console.log("Hey!, appears after 3 seconds!..");
+// }, 3000);
 
-var recursive = function(){
-    console.log("Hey! recursively printing..");
-    setTimeout(recursive, 1000);
-}
+// var recursive = function(){
+//     console.log("Hey! recursively printing..");
+//     setTimeout(recursive, 1000);
+// }
 
-recursive();
+// recursive();
 
 
 // display a running clock on console window
+
+// var time = setInterval(timer, 1000);
+
+// function timer(){
+//     var d = new Data();
+
+//     hh = d.getHours();
+//     mm = d.getMinutes();
+//     ss = d.getSeconds();
+
+//     console.log(`${hh} : ${mm} : ${ss}`);
+// }
+
